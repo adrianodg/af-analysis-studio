@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number, which represents an angle in radians"
         }
     ],
-    "Returns": "The cosine of x x",
-    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Returns": "The cosine of x",
+    "Exceptions": "If x is not an integer or real number, returns an error value",
     "Notes": "None",
     "Example": [
         {

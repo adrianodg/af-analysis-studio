@@ -1,6 +1,6 @@
 {
     "Name": "Asin",
-    "Description": "Return the inverse sine (arcsin) of a number. The inverse sine of x is the angle in radians whose sine is equal to x .",
+    "Description": "Return the inverse sine (arcsin) of a number. The inverse sine of x is the angle in radians whose sine is equal to x.",
     "Syntax": "Asin(x)",
     "Arguments": [
         {
@@ -8,8 +8,8 @@
             "description": "Must be a real number between -1.0 and 1.0, inclusive"
         }
     ],
-    "Returns": "The inverse sine of x , in radians x",
-    "Exceptions": "If x is not a number, or is less than -1.0 or greater than 1.0, an error value is returned x",
+    "Returns": "The inverse sine of x, in radians",
+    "Exceptions": "If x is not a number, or is less than -1.0 or greater than 1.0, an error value is returned",
     "Notes": "None",
     "Example": [
         {

@@ -13,12 +13,12 @@
         }
     ],
     "Returns": "Returns an array of substrings obtained by the separation of the input string based on the delimiter",
-    "Exceptions": "If the delimiter doesn’t exist, an array is returned that contains one item, the original string If either of the two arguments (s1 or delimiter) is not a string, the function returns an error If the delimiter doesn’t exist, an array is returned that contains one item, the original string If the delimiter doesn’t exist, an array is returned that contains one item, the original string If either of the two arguments (s1 or delimiter) is not a string, the function returns an error If either of the two arguments (s1 or delimiter) is not a string, the function returns an error",
+    "Exceptions": "If the delimiter doesn’t exist, an array is returned that contains one item, the original string. If either of the two arguments (s1 or delimiter) is not a string, the function returns an error",
     "Notes": "None",
     "Example": [
         {
             "code": "Split(\"Value1|Value2|Value3\", \"|\")",
-            "description": "[Returns [Value1, Value2, Value3] ]"
+            "description": "[Returns [Value1, Value2, Value3]]"
         }
     ]
 }

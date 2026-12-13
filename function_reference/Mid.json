@@ -9,10 +9,14 @@
         },
         {
             "name": "start",
-            "description": "An integer specifying the position of the first character within the string. The first character in the string is number 1 len Optional: The maximum length of the returned string. The default is the length of the string"
+            "description": "An integer specifying the position of the first character within the string. The first character in the string is number 1"
+        },
+        {
+            "name": "len",
+            "description": "Optional: The maximum length of the returned string. The default is the length of the string"
         }
     ],
-    "Returns": "len characters of the string to the right of (and including) the first character whose position is specified by start len",
+    "Returns": "len characters of the string to the right of (and including) the first character whose position is specified by start",
     "Exceptions": "If the arguments are not of the required types, an error value is returned. The maximum number of characters that can be returned is 999",
     "Notes": "None",
     "Example": [

@@ -8,7 +8,7 @@
             "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
         }
     ],
-    "Returns": "The point's point source string point source",
+    "Returns": "The point's point source string",
     "Exceptions": "If the point does not exist, an error value is returned",
     "Notes": "None",
     "Example": [

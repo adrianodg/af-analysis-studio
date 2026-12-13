@@ -1,6 +1,6 @@
 {
     "Name": "DigState",
-    "Description": "Convert a string into a corresponding Data Archive digital state object, either based on the attribute's digital state enumeration or on a system enumeration set values (for example, Calc Failed ). Use DigState embedded in other functions when Data Archive digital state object is required for input (such as with StateNo ) or in conjunction with other functions for comparison with digital state attributes.",
+    "Description": "Convert a string into a corresponding Data Archive digital state object, either based on the attribute's digital state enumeration or on a system enumeration set values (for example, Calc Failed). Use DigState embedded in other functions when Data Archive digital state object is required for input (such as with StateNo) or in conjunction with other functions for comparison with digital state attributes.",
     "Syntax": "DigState(s1 [, x])",
     "Arguments": [
         {
@@ -13,7 +13,7 @@
         }
     ],
     "Returns": "An enumeration value",
-    "Exceptions": "If the string does not represent a digital state of the specified attribute, the function returns Calc Failed . If the attribute is omitted and string does not represent a system digital state, Calc Failed is returned. Calc Failed Calc Failed",
+    "Exceptions": "If the string does not represent a digital state of the specified attribute, the function returns Calc Failed. If the attribute is omitted and string does not represent a system digital state, Calc Failed is returned.",
     "Notes": "None",
     "Example": [
         {
@@ -22,7 +22,7 @@
         },
         {
             "code": "DigState(\"No Result\")",
-            "description": "[Construct a value with system digital state No Result ]"
+            "description": "[Construct a value with system digital state No Result]"
         }
     ]
 }

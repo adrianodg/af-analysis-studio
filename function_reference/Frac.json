@@ -8,9 +8,9 @@
             "description": "Must be an integer or real number"
         }
     ],
-    "Returns": "The fractional part of x x",
-    "Exceptions": "If x is not an integer or real number, returns an error value x",
-    "Notes": "By definition: Int(x) + Frac(x) = x Int(x) + Frac(x) = x Unit of measure of the argument, if it exists, is carried over to the result",
+    "Returns": "The fractional part of x",
+    "Exceptions": "If x is not an integer or real number, returns an error value",
+    "Notes": "By definition: Int(x) + Frac(x) = x. Unit of measure of the argument, if it exists, is carried over to the result",
     "Example": [
         {
             "code": "Frac(1)",

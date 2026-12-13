@@ -6,6 +6,17 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Function help: removed text the documentation import left in 130 function
+  reference files: notes repeated two or three times, stray words at the end
+  of sentences, argument names split in two, and "Please log in to submit
+  feedback." shown as an example description. Fixed examples whose code and
+  description had swapped places or that did not parse (`Minute`, `Second`,
+  `Month`, `Cot`, `Weekday`, `Rate`, `Atn2`, `DeltaValue`), and wrong values
+  (`Csc(1.1)` returns 1.1221; `FirstValue`, not `FirstVal`; `ELSE` applies
+  when the condition is False).
+
 ## [0.3.0] - 2026-12-04
 
 First public release, as **AF Analysis Studio**.

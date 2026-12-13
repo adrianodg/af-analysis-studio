@@ -9,7 +9,7 @@
         },
         {
             "name": "starttime",
-            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as'-3h') in reference to an absolute endtime"
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
         },
         {
             "name": "endtime",
@@ -25,8 +25,8 @@
         }
     ],
     "Returns": "The time-weighted or event-weighted standard deviation for attribute values from the specified time range",
-    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error is returned pctgood",
-    "Notes": "Bad values are excluded from StDev calculation In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Bad values are excluded from StDev calculation Bad values are excluded from StDev calculation StDev In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error is returned",
+    "Notes": "Bad values are excluded from StDev calculation. In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good",
     "Example": [
         {
             "code": "StDev('att1', 't', '+1h')",

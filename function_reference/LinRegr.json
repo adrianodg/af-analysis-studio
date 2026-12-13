@@ -1,6 +1,6 @@
 {
     "Name": "LinRegr",
-    "Description": "Apply linear least squares fitting to two sets of values given by attributes over a specified time range. The output is a one-based array with the values of the slope, intercept and R 2 .",
+    "Description": "Apply linear least squares fitting to two sets of values given by attributes over a specified time range. The output is a one-based array with the values of the slope, intercept and R².",
     "Syntax": "LinRegr(x, y, mode, starttime, endtime [, pctgood])",
     "Arguments": [
         {
@@ -13,11 +13,7 @@
         },
         {
             "name": "mode",
-            "description": "a number that specifies how to align time-stamped values"
-        },
-        {
-            "name": "choose",
-            "description": "from 0, 1 or 2 where: 0 represents the combination of time-stamped values from x and y 1 represents values from both attributes according to x 's time stamps 2 represents values from both attributes according to y 's time stamps"
+            "description": "a number that specifies how to align time-stamped values; choose from 0, 1 or 2 where: 0 represents the combination of time-stamped values from x and y; 1 represents values from both attributes according to x's time stamps; 2 represents values from both attributes according to y's time stamps"
         },
         {
             "name": "starttime",
@@ -29,12 +25,12 @@
         },
         {
             "name": "pctgood",
-            "description": "Optional. Minimum percentage of attribute values during the time range that must be good. You can set pctgood as a threshold to ensure that there are sufficient good values to calculate LinRegr ."
+            "description": "Optional. Minimum percentage of attribute values during the time range that must be good. You can set pctgood as a threshold to ensure that there are sufficient good values to calculate LinRegr."
         }
     ],
-    "Returns": "One-based array with the values of slope, intercept and R 2 . 2",
-    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, returns an error value pctgood",
-    "Notes": "Bad values are excluded from LinRegr calculation. LinRegr For LinRegr(y, starttime, endtime [, pctgood]) , the unit of the output slope is unit of y/second . LinRegr(y, starttime, endtime [, pctgood]) unit of y/second Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good. Note: PctGood Index the slope, intercept and R 2 outputs from [1]. 2",
+    "Returns": "One-based array with the values of slope, intercept and R².",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, returns an error value",
+    "Notes": "Bad values are excluded from LinRegr calculation. For LinRegr(y, starttime, endtime [, pctgood]), the unit of the output slope is unit of y/second. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good. Index the slope, intercept and R² outputs from [1].",
     "Example": [
         {
             "code": "LinRegr('att1', 'att2', 0, 't', '+1h', 80)",

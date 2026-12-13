@@ -13,8 +13,8 @@
     "Notes": "None",
     "Example": [
         {
-            "code": "Weekday",
-            "description": "('*') [Return what day of the week today is]"
+            "code": "Weekday('*')",
+            "description": "[Return what day of the week today is]"
         },
         {
             "code": "Weekday(FindEq('att1', '-7d', '*', 50))",

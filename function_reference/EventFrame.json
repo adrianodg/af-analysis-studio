@@ -5,12 +5,12 @@
     "Arguments": [
         {
             "name": "parameter",
-            "description": "parameter string StartTime , EndTime or Duration enclosed in double quotes; not case-sensitive"
+            "description": "parameter string StartTime, EndTime or Duration enclosed in double quotes; not case-sensitive"
         }
     ],
     "Returns": "The value of the parameter",
-    "Exceptions": "If the event frame is not active or still open, returns No Results No Results",
-    "Notes": "This function is only to be used when configuring output expressions in an event frame generation analysis The output can be mapped to an attribute with value type DateTime for StartTime and EndTime . For Duration , select double (time returned in seconds) You can preview results by right-clicking the analysis This function is only to be used when configuring output expressions in an event frame generation analysis This function is only to be used when configuring output expressions in an event frame generation analysis The output can be mapped to an attribute with value type DateTime for StartTime and EndTime . For Duration , select double (time returned in seconds) The output can be mapped to an attribute with value type DateTime for StartTime and EndTime . For Duration , select double (time returned in seconds) StartTime EndTime Duration You can preview results by right-clicking the analysis You can preview results by right-clicking the analysis",
+    "Exceptions": "If the event frame is not active or still open, returns No Results",
+    "Notes": "This function is only to be used when configuring output expressions in an event frame generation analysis. The output can be mapped to an attribute with value type DateTime for StartTime and EndTime. For Duration, select double (time returned in seconds). You can preview results by right-clicking the analysis",
     "Example": [
         {
             "code": "EventFrame(\"Duration\")",

@@ -8,7 +8,7 @@
             "description": "Any expression that evaluates to true or false"
         }
     ],
-    "Returns": "True when the expression is false and False when the expression is true True False",
+    "Returns": "True when the expression is false and False when the expression is true",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

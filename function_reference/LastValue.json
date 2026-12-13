@@ -9,7 +9,7 @@
         },
         {
             "name": "condition($val)",
-            "description": "any supported PE statement, as a function of $val , that returns a true or false. $val is a placeholder for each value in the array"
+            "description": "any supported PE statement, as a function of $val, that returns a true or false. $val is a placeholder for each value in the array"
         }
     ],
     "Returns": "The last value that satisfies the given condition",
@@ -18,11 +18,11 @@
     "Example": [
         {
             "code": "LastValue(Data)",
-            "description": "[Return the last value from an array named Data ]"
+            "description": "[Return the last value from an array named Data]"
         },
         {
             "code": "LastValue(Data, $val > 90 and $val < 105)",
-            "description": "[From the array named Data , return the last value in the array that is greater than 90 and less than 105]"
+            "description": "[From the array named Data, return the last value in the array that is greater than 90 and less than 105]"
         }
     ]
 }

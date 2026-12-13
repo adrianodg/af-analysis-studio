@@ -9,7 +9,7 @@
         },
         {
             "name": "starttime",
-            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as'-3h') in reference to an absolute endtime"
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
         },
         {
             "name": "endtime",
@@ -17,12 +17,16 @@
         },
         {
             "name": "pctgood",
-            "description": "Optional. Time-weighted or event-weighted minimum time percentage over a specified time range for which the attribute had good values calculationBasis Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted"
+            "description": "Optional. Time-weighted or event-weighted minimum time percentage over a specified time range for which the attribute had good values"
+        },
+        {
+            "name": "calculationBasis",
+            "description": "Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted"
         }
     ],
     "Returns": "The attribute's time-weighted or event-weighted maximum value during the specified time range. Time-weighted values are interpolated at time boundaries when possible and extrapolated otherwise",
-    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error value is returned pctgood",
-    "Notes": "Bad values are excluded from TagMax calculation In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Bad values are excluded from TagMax calculation Bad values are excluded from TagMax calculation TagMax In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error value is returned",
+    "Notes": "Bad values are excluded from TagMax calculation. In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good",
     "Example": [
         {
             "code": "TagMax('att1', 't', '+1h')",

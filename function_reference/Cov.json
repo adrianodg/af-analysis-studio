@@ -13,7 +13,7 @@
         },
         {
             "name": "mode",
-            "description": "a number that specifies how to align time-stamped values choose from 0, 1 or 2 where: 0 represents the combination of time-stamped values from x and y 1 represents values from both attributes according to x 's time stamps 2 represents values from both attributes according to y 's time stamps"
+            "description": "a number that specifies how to align time-stamped values; choose from 0, 1 or 2 where: 0 represents the combination of time-stamped values from x and y; 1 represents values from both attributes according to x's time stamps; 2 represents values from both attributes according to y's time stamps"
         },
         {
             "name": "starttime",
@@ -29,12 +29,12 @@
         },
         {
             "name": "pctgood",
-            "description": "Optional. Minimum percentage of time during the time range that attribute values must be good. You can set pctgood as a threshold to ensure that there are sufficient good values to calculate Cov ."
+            "description": "Optional. Minimum percentage of time during the time range that attribute values must be good. You can set pctgood as a threshold to ensure that there are sufficient good values to calculate Cov."
         }
     ],
-    "Returns": "Covariance of x and y x y",
-    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, returns an error value pctgood",
-    "Notes": "Bad values are excluded from Cov calculation Cov Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Returns": "Covariance of x and y",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, returns an error value",
+    "Notes": "Bad values are excluded from Cov calculation. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good",
     "Example": [
         {
             "code": "Cov('att1', 'att2', 0, 't', '+1h', 1, 80)",
@@ -42,7 +42,7 @@
         },
         {
             "code": "Cov('att1', 'att2', 1, 't', '+1h', 1)",
-            "description": "[Return the population covariance of 'att1' and 'att2' based on time stamps of 'att1' between 12:00 and 1:00am today]"
+            "description": "[Return the sample covariance of 'att1' and 'att2' based on time stamps of 'att1' between 12:00 and 1:00am today]"
         }
     ]
 }

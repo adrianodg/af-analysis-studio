@@ -17,7 +17,7 @@
             "description": "[Return the second from current time]"
         },
         {
-            "code": "Second(FindEq('att1', '-1m', '*', 2)",
+            "code": "Second(FindEq('att1', '-1m', '*', 2))",
             "description": "[Return the second from a timestamp when the value of 'att1' was first equal to 2 in the past minute]"
         }
     ]

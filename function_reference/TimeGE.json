@@ -22,7 +22,7 @@
     ],
     "Returns": "The total time (in seconds), within a range, when an attribute value is greater than or equal to a given value",
     "Exceptions": "None",
-    "Notes": "TimeGE interpolates between events, if necessary, to find the times when the attribute value crossed the given value TimeGE Bad values are excluded from TimeGE calculation TimeGE",
+    "Notes": "TimeGE interpolates between events, if necessary, to find the times when the attribute value crossed the given value. Bad values are excluded from TimeGE calculation",
     "Example": [
         {
             "code": "TimeGE('att1', 't', '+1h', 80)",
@@ -34,7 +34,7 @@
         },
         {
             "code": "TimeGE('enum_att1', '*-1d', '*', DigState(\"Normal\", 'enum_att1'))",
-            "description": "Please log in to submit feedback."
+            "description": "[Find the total time in the past 24 hours when the value of 'enum_att1' was greater than or equal to \"Normal\". Return the result in seconds]"
         }
     ]
 }

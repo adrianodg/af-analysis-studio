@@ -12,7 +12,7 @@
             "description": "Integer"
         }
     ],
-    "Returns": "The first len characters of the string, starting from the left len",
+    "Returns": "The first len characters of the string, starting from the left",
     "Exceptions": "If the arguments are not of the required types, returns an error",
     "Notes": "None",
     "Example": [

@@ -8,8 +8,8 @@
             "description": "A character string or an array of strings in PI time format, enclosed in double quotes"
         }
     ],
-    "Returns": "The timestamp corresponding to s1 s1",
-    "Exceptions": "If s1 is not a character string, or if there is a syntax error, returns an error value. s1 If the array does not consist of strings in a time format, returns an error.",
+    "Returns": "The timestamp corresponding to s1",
+    "Exceptions": "If s1 is not a character string, or if there is a syntax error, returns an error value. If the array does not consist of strings in a time format, returns an error.",
     "Notes": "Use of the time expression '01-Jan-2018' over the string \"01-Jan-2018\" is strongly recommended.",
     "Example": [
         {
@@ -34,7 +34,7 @@
                     "Value at Evaluation": "[t, t+3h, t+14h]"
                 },
                 {
-                    "Name": "Variable 2",
+                    "Name": "Variable2",
                     "Expression": "ParseTime(Variable1)",
                     "Value at Evaluation": "[3/14/2018 12:00:00 AM, 3/14/2018 3:00:00 AM, 3/14/2018 2:00:00 PM]"
                 }

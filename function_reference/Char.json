@@ -4,11 +4,11 @@
     "Syntax": "Char(x1, ... xn)",
     "Arguments": [
         {
-            "name": "x1,",
-            "description": "... xn Integers"
+            "name": "x1, ... xn",
+            "description": "Integers"
         }
     ],
-    "Returns": "A string built from the 80 character codes",
+    "Returns": "A string built from the character codes",
     "Exceptions": "Returns an error if an argument is not a number",
     "Notes": "None",
     "Example": [

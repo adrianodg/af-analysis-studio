@@ -9,12 +9,12 @@
         }
     ],
     "Returns": "The PI point's engineering units",
-    "Exceptions": "If the PI point does not exist, an error values is returned",
+    "Exceptions": "If the PI point does not exist, an error value is returned",
     "Notes": "Returns blank when PI point lacks an engineering unit",
     "Example": [
         {
             "code": "TagEU('cdt158')",
-            "description": "[Returns DEG.C ]"
+            "description": "[Returns DEG.C]"
         }
     ]
 }

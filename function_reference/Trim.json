@@ -9,7 +9,7 @@
         }
     ],
     "Returns": "The source string with leading and trailing blanks removed.",
-    "Exceptions": "If s1 is not a string, an error value is returned. s1",
+    "Exceptions": "If s1 is not a string, an error value is returned.",
     "Notes": "None",
     "Example": [
         {

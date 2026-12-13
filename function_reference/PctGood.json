@@ -9,7 +9,7 @@
         },
         {
             "name": "starttime",
-            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as'-3h') in reference to an absolute endtime"
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
         },
         {
             "name": "endtime",
@@ -30,11 +30,11 @@
         },
         {
             "code": "PctGood('att1', '-1h', '*')",
-            "description": "[Return the time-weighted percentage between now and hour ago today for which 'att1' had good values]"
+            "description": "[Return the time-weighted percentage between an hour ago and now for which 'att1' had good values]"
         },
         {
             "code": "PctGood('att1', '-1h', '*', \"EventWeighted\")",
-            "description": "[Return the event-weighted percentage between now and hour ago today for which 'att1' had good values]"
+            "description": "[Return the event-weighted percentage between an hour ago and now for which 'att1' had good values]"
         }
     ]
 }

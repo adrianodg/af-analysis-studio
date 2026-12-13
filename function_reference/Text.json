@@ -4,8 +4,8 @@
     "Syntax": "Text(x1 [, x2, … xn])",
     "Arguments": [
         {
-            "name": "x1",
-            "description": "… xn Any expression of normal PI value type"
+            "name": "x1 [, x2, … xn]",
+            "description": "Any expression of normal PI value type"
         }
     ],
     "Returns": "A string that is the concatenation of strings representing the argument values.",

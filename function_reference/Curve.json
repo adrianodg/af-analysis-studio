@@ -1,6 +1,6 @@
 {
     "Name": "Curve",
-    "Description": "For a given x , returns the value of a piecewise linear interpolation function defined by the set of n points (x 1 ,y 1 )...(x n ,y n ).",
+    "Description": "For a given x, returns the value of a piecewise linear interpolation function defined by the set of n points (x1,y1)...(xn,yn).",
     "Syntax": "Curve(x, (x1,y1) (x2,y2) … (xn,yn))",
     "Arguments": [
         {
@@ -8,12 +8,12 @@
             "description": "Expression evaluating to a number"
         },
         {
-            "name": "x1,",
-            "description": "y1 The first point on the curve. The x i 's and y i 's are numeric constants evaluated at compile time. The values set for x i 's must be in ascending order."
+            "name": "x1, y1",
+            "description": "The first point on the curve. The xi's and yi's are numeric constants evaluated at compile time. The values set for xi's must be in ascending order."
         }
     ],
-    "Returns": "For a given x , returns the value of a piecewise linear interpolation function defined by the set of n points (x 1 ,y 1 )...(x n ,y n ). If the value of x is less than x 1 then y 1 is returned and if it is greater than x n , y n is returned. The points are assumed to be ordered in the x direction from smallest to largest. x 1 1 n n x x 1 y 1 x n y n x",
-    "Exceptions": "If the value of x is not an integer or real number, an error value is returned x",
+    "Returns": "For a given x, returns the value of a piecewise linear interpolation function defined by the set of n points (x1,y1)...(xn,yn). If the value of x is less than x1 then y1 is returned and if it is greater than xn, yn is returned. The points are assumed to be ordered in the x direction from smallest to largest.",
+    "Exceptions": "If the value of x is not an integer or real number, an error value is returned",
     "Notes": "None",
     "Example": [
         {
@@ -22,7 +22,7 @@
         },
         {
             "code": "Curve('att1', (25,25) (75,75))",
-            "description": "Please log in to submit feedback."
+            "description": "[Returns the value of 'att1' limited to the range 25 to 75]"
         }
     ]
 }

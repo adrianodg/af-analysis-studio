@@ -8,7 +8,7 @@
             "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
         }
     ],
-    "Returns": "The point's span. If the point's type is digital , returns an integer whose value is the number of digital state defined for the point. digital",
+    "Returns": "The point's span. If the point's type is digital, returns an integer whose value is the number of digital states defined for the point.",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

@@ -3,13 +3,13 @@
     "Description": "Return the value for e (the base of the natural logarithm).",
     "Syntax": "E()",
     "Arguments": [],
-    "Returns": "The value for e (the base of the natural logarithm) e",
+    "Returns": "The value for e (the base of the natural logarithm)",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [
         {
             "code": "E()",
-            "description": "Please log in to submit feedback."
+            "description": "[Returns 2.7183]"
         }
     ]
 }

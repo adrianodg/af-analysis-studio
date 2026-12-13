@@ -22,7 +22,7 @@
     ],
     "Returns": "The total time (in seconds), within a range, when an attribute value is greater than a given value",
     "Exceptions": "None",
-    "Notes": "TimeGT interpolates between events, if necessary, to find the times when the attribute value crossed the specified value TimeGT Bad values are excluded from TimeGT calculation TimeGT",
+    "Notes": "TimeGT interpolates between events, if necessary, to find the times when the attribute value crossed the specified value. Bad values are excluded from TimeGT calculation",
     "Example": [
         {
             "code": "TimeGT('att1', 't', '+1h', 80)",
@@ -34,7 +34,7 @@
         },
         {
             "code": "TimeGT('enum_att1', '*-1d', '*', DigState(\"Normal\", 'enum_att1'))",
-            "description": "Please log in to submit feedback."
+            "description": "[Find the total time in the past 24 hours when the value of 'enum_att1' was greater than \"Normal\". Return the result in seconds]"
         }
     ]
 }

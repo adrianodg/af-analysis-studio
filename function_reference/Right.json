@@ -12,7 +12,7 @@
             "description": "integer"
         }
     ],
-    "Returns": "len characters of the string from the right len",
+    "Returns": "len characters of the string from the right",
     "Exceptions": "If the arguments are not of the required types, an error value is returned.",
     "Notes": "None",
     "Example": [

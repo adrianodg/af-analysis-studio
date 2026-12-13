@@ -17,7 +17,7 @@
             "description": "[Extract the minute from current time]"
         },
         {
-            "code": "Minute(FindGT('att1', '-1h', '*', 5)",
+            "code": "Minute(FindGT('att1', '-1h', '*', 5))",
             "description": "[Extract the minute from a timestamp when the value of 'att1' was first greater than 5 in the past hour. Return error if it was never over 5]"
         }
     ]

@@ -1,6 +1,6 @@
 {
     "Name": "Logbase",
-    "Description": "Return the logarithm of positive numeric value x to a specified base y .",
+    "Description": "Return the logarithm of positive numeric value x to a specified base y.",
     "Syntax": "Logbase(x,y)",
     "Arguments": [
         {
@@ -12,8 +12,8 @@
             "description": "A positive integer indicating the base of the logarithm"
         }
     ],
-    "Returns": "The logarithm of x to base y x y",
-    "Exceptions": "If x is zero or negative, or not a number, returns an error value x",
+    "Returns": "The logarithm of x to base y",
+    "Exceptions": "If x is zero or negative, or not a number, returns an error value",
     "Notes": "None",
     "Example": [
         {

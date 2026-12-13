@@ -9,14 +9,14 @@
         },
         {
             "name": "starttime",
-            "description": "A time expression that specifies the start of a time range, or a time span (such as '-3h') that specifies the start time relative to endtime ; entries must be enclosed in single quotation marks"
+            "description": "A time expression that specifies the start of a time range, or a time span (such as '-3h') that specifies the start time relative to endtime; entries must be enclosed in single quotation marks"
         },
         {
             "name": "endtime",
-            "description": "A time expression that specifies the end of a time range, or a time span (such as '+3h') that specifies the end time relative to startime ; entries must be enclosed in single quotation marks"
+            "description": "A time expression that specifies the end of a time range, or a time span (such as '+3h') that specifies the end time relative to starttime; entries must be enclosed in single quotation marks"
         }
     ],
-    "Returns": "The count of changes in value for attname in the specified time range excluding bad values attname",
+    "Returns": "The count of changes in value for attname in the specified time range excluding bad values",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

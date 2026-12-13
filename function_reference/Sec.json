@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number, which represents an angle in radians"
         }
     ],
-    "Returns": "The secant of x x",
-    "Exceptions": "If x is not a number, returns an error value x",
+    "Returns": "The secant of x",
+    "Exceptions": "If x is not a number, returns an error value",
     "Notes": "None",
     "Example": [
         {

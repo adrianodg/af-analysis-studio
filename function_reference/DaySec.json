@@ -8,7 +8,7 @@
             "description": "A time expression, enclosed in single quotes"
         }
     ],
-    "Returns": "Total seconds since the start of day (midnight) till t1 , in the range 0-86399 t1",
+    "Returns": "Total seconds since the start of day (midnight) till t1, in the range 0-86399",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

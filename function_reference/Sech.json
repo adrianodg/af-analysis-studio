@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number"
         }
     ],
-    "Returns": "The hyperbolic secant of x x",
-    "Exceptions": "If x is not a number, returns an error value x",
+    "Returns": "The hyperbolic secant of x",
+    "Exceptions": "If x is not a number, returns an error value",
     "Notes": "None",
     "Example": [
         {

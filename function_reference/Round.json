@@ -16,9 +16,9 @@
             "description": "Optional. The type of rounding to apply. Using the string \"AwayFromZero\" applies rounding of midpoint values away from zero. Omission of this parameter, or the use of \"ToEven\", applies the default banker's rounding."
         }
     ],
-    "Returns": "The nearest value to x which is an integer multiple of unit. Returns the same data type as x . For more details, see the following examples. x x",
-    "Exceptions": "If x is a string, or if unit is of the wrong data type, an error value is returned. x",
-    "Notes": "The system uses a banker's rounding which rounds a number to the nearest even number. If x is time and unit is omitted, this routine has no effect: times are accurate only to a second. x Unit of measure of the argument, if it exists, is carried over to the result.",
+    "Returns": "The nearest value to x which is an integer multiple of unit. Returns the same data type as x. For more details, see the following examples.",
+    "Exceptions": "If x is a string, or if unit is of the wrong data type, an error value is returned.",
+    "Notes": "The system uses a banker's rounding which rounds a number to the nearest even number. If x is time and unit is omitted, this routine has no effect: times are accurate only to a second. Unit of measure of the argument, if it exists, is carried over to the result. Rounding to the nearest day results in a timestamp of the closest day in Universal Time Coordinated (UTC) time, not local time. Use the Floor function if you want to round down to the nearest integer. Use the Ceiling function to round up to the nearest integer.",
     "Example": [
         {
             "code": "Round(12.499)",
@@ -33,7 +33,7 @@
             "description": "[Returns 13 (rounded up to the nearest integer)]"
         },
         {
-            "code": "Round (13.5)",
+            "code": "Round(13.5)",
             "description": "[Returns 14 (rounded to the nearest integer)]"
         },
         {
@@ -62,7 +62,7 @@
         },
         {
             "code": "Round('14-Dec-16 12:30', '+1h')",
-            "description": "[Returns 14-Dec-97 12:00:00 (rounded to the nearest even hour)]"
+            "description": "[Returns 14-Dec-16 12:00:00 (rounded to the nearest even hour)]"
         },
         {
             "code": "Round('18:47:15'-'15:00:09')",
@@ -70,7 +70,7 @@
         },
         {
             "code": "Round('18:45:40'-'15:15:10','+1m')",
-            "description": "[Returns 03:30:00 (rounded to the nearest minute)] Note: Rounding to the nearest day results in a timestamp of the closest day in Universal Time Coordinated (UTC) time, not local time. Use the Floor function if you want to round down to the nearest integer. Use the Ceiling function to round up to the nearest integer."
+            "description": "[Returns 03:30:00 (rounded to the nearest minute)]"
         }
     ]
 }

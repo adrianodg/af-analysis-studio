@@ -1,7 +1,7 @@
 {
     "Name": "Rand",
     "Description": "Return a random number between 0 and 1. For specified x and y values, return a random number between x - y/2 and x + y/2.",
-    "Syntax": "Rand(x, y)",
+    "Syntax": "Rand([x, y])",
     "Arguments": [
         {
             "name": "x",
@@ -12,17 +12,17 @@
             "description": "A real number specifying the size of the range. If no arguments are specified, the default range is from 0 to 1."
         }
     ],
-    "Returns": "A random number between 0 and 1. For specified x and y values, returns a random number between x- y/2 and x + y/2. x y",
+    "Returns": "A random number between 0 and 1. For specified x and y values, returns a random number between x - y/2 and x + y/2.",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [
         {
             "code": "Rand()",
-            "description": "Rand(500, 250)"
+            "description": "[Return a random number between 0 and 1]"
         },
         {
             "code": "Rand(500, 250)",
-            "description": "Please log in to submit feedback."
+            "description": "[Return a random number between 375 and 625]"
         }
     ]
 }

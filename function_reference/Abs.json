@@ -8,8 +8,8 @@
             "description": "An integer or real number"
         }
     ],
-    "Returns": "The absolute value of x x",
-    "Exceptions": "Return an error value if x is not an integer or real number x",
+    "Returns": "The absolute value of x",
+    "Exceptions": "Return an error value if x is not an integer or real number",
     "Notes": "Unit of measure of the argument, if it exists, is carried over to the result",
     "Example": [
         {

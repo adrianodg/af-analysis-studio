@@ -9,7 +9,7 @@
         },
         {
             "name": "condition($val)",
-            "description": "any supported PE statement, as a function of $val , that returns a true or false. $val is a placeholder for each value in the array"
+            "description": "any supported PE statement, as a function of $val, that returns a true or false. $val is a placeholder for each value in the array"
         }
     ],
     "Returns": "An array of all the values that satisfy the given condition",
@@ -18,7 +18,7 @@
     "Example": [
         {
             "code": "FilterData(Data, (NOT BadVal($val) AND $val > 50))",
-            "description": "[From an array named Data , return a new array of values where none are bad values and all are greater than 50]"
+            "description": "[From an array named Data, return a new array of values where none are bad values and all are greater than 50]"
         }
     ]
 }

@@ -1,15 +1,15 @@
 {
     "Name": "BadVal",
-    "Description": "Test a value to see if it is bad. For an attribute associated with a PI point, any system digital state value is considered bad ( No Data or Calc Failed , for example).",
-    "Syntax": "Badval(x)",
+    "Description": "Test a value to see if it is bad. For an attribute associated with a PI point, any system digital state value is considered bad (No Data or Calc Failed, for example).",
+    "Syntax": "BadVal(x)",
     "Arguments": [
         {
             "name": "x",
             "description": "any expression evaluating to a value"
         }
     ],
-    "Returns": "True if the value is bad True False if the value is not bad False",
-    "Exceptions": "Returns True for blob PI points. Returns False for string PI points True False",
+    "Returns": "True if the value is bad; False if the value is not bad",
+    "Exceptions": "Returns True for blob PI points. Returns False for string PI points",
     "Notes": "None",
     "Example": [
         {
@@ -26,7 +26,7 @@
         },
         {
             "code": "BadVal(FindEq('att1', 't', '*', 10))",
-            "description": "[Returns True if the embedded function ( FindEq in this example) has no result or has error for any reason]"
+            "description": "[Returns True if the embedded function (FindEq in this example) has no result or has error for any reason]"
         }
     ]
 }

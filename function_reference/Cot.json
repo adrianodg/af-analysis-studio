@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number, which represents an angle in radians"
         }
     ],
-    "Returns": "The cotangent of x x",
-    "Exceptions": "If x is not a number, returns an error x",
+    "Returns": "The cotangent of x",
+    "Exceptions": "If x is not a number, returns an error",
     "Notes": "None",
     "Example": [
         {
@@ -21,8 +21,8 @@
             "description": "[Returns 0.50897]"
         },
         {
-            "code": "Cot",
-            "description": "('att1') [Return the trigonometric cotangent of the value of 'att1' at trigger time]"
+            "code": "Cot('att1')",
+            "description": "[Return the trigonometric cotangent of the value of 'att1' at trigger time]"
         }
     ]
 }

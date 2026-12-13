@@ -9,7 +9,7 @@
         },
         {
             "name": "starttime",
-            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as'-3h') in reference to an absolute endtime"
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
         },
         {
             "name": "endtime",
@@ -25,8 +25,8 @@
         }
     ],
     "Returns": "The time-weighted or event-weighted difference between the attribute's maximum and minimum values during the specified time. Time-weighted values are interpolated at time boundaries when possible and extrapolated otherwise",
-    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached in the given time range, an error is returned pctgood",
-    "Notes": "Bad values are excluded from Range calculation In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Bad values are excluded from Range calculation Bad values are excluded from Range calculation Range In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached in the given time range, an error is returned",
+    "Notes": "Bad values are excluded from Range calculation. In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good",
     "Example": [
         {
             "code": "Range('att1', 't', '+1h')",
