@@ -36,7 +36,7 @@ jobs:
       # which CI runners do not have. See docs/windows-checklist.md.
       - run: npm run package
       - if: matrix.os == 'ubuntu-latest'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vsix
           path: '*.vsix'
