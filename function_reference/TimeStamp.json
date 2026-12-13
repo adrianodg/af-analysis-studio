@@ -1,0 +1,36 @@
+{
+    "Name": "TimeStamp",
+    "Description": "Return the time stamp for a single time-stamped value or an array of time-stamped values.",
+    "Syntax": "TimeStamp(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "A time-stamped value or an array of time-stamped values"
+        }
+    ],
+    "Returns": "The timestamp of the specified time-stamped value",
+    "Exceptions": "If the value of x is No Data , then Calc Failed is returned x No Data Calc Failed",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TimeStamp(PrevVal('sinusoid', '*'))",
+            "description": "[Return the time stamp of the last recorded value before the current one for 'sinusoid']"
+        },
+        {
+            "code": "TimeStamp(Variable1)",
+            "description": "[Assuming current time is 8:23 AM on 1/3/2018, returns the timestamps of 3 recorded values in the past 10 minutes]",
+            "table": [
+                {
+                    "Name": "Variable1",
+                    "Expression": "RecordedValues('att1', '*-10m', '*')",
+                    "Value at Evaluation": "[1, 3, 5]"
+                },
+                {
+                    "Name": "Variable2",
+                    "Expression": "TimeStamp(Variable1)",
+                    "Value at Evaluation": "[1/3/2018 8:15:00 AM, 1/3/2018 8:16:17 AM, 1/3/2018 8:20:00 AM]"
+                }
+            ]
+        }
+    ]
+}

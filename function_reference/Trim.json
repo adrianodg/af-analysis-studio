@@ -1,0 +1,24 @@
+{
+    "Name": "Trim",
+    "Description": "Trim blanks on both sides of a string.",
+    "Syntax": "Trim(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "string"
+        }
+    ],
+    "Returns": "The source string with leading and trailing blanks removed.",
+    "Exceptions": "If s1 is not a string, an error value is returned. s1",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Trim(\" String \")",
+            "description": "[Returns \"String\"]"
+        },
+        {
+            "code": "Trim(\" String is a string attribute. \")",
+            "description": "[Returns \"String is a string attribute.\"]"
+        }
+    ]
+}

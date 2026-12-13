@@ -1,0 +1,28 @@
+{
+    "Name": "Cos",
+    "Description": "Return the trigonometric cosine of an integer or real number.",
+    "Syntax": "Cos(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The cosine of x x",
+    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Cos(1.1)",
+            "description": "[Returns 0.4536]"
+        },
+        {
+            "code": "Cos(1)",
+            "description": "[Returns 0.5403]"
+        },
+        {
+            "code": "Cos('att1')",
+            "description": "[Return the trigonometric cosine of the value of 'att1' at trigger time]"
+        }
+    ]
+}

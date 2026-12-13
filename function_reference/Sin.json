@@ -1,0 +1,28 @@
+{
+    "Name": "Sin",
+    "Description": "Return the trigonometric sine of a number.",
+    "Syntax": "Sin(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The sine of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sin(1)",
+            "description": "[Returns 0.84147]"
+        },
+        {
+            "code": "Sin(1.1)",
+            "description": "[Returns 0.89121]"
+        },
+        {
+            "code": "Sin('att1')",
+            "description": "[Return the trigonometric sine of the value of 'att1' at trigger time]"
+        }
+    ]
+}

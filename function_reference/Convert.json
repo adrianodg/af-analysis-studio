@@ -1,0 +1,28 @@
+{
+    "Name": "Convert",
+    "Description": "Convert a value from its current unit of measure (UOM) to a specified UOM; for a value with no UOM, assign the specified UOM.",
+    "Syntax": "Convert(x, toUnit)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Any expression that resolves to a numeric value, including the name of a numeric attribute enclosed in single quotation marks, a variable name, or a constant value"
+        },
+        {
+            "name": "toUnit",
+            "description": "The output UOM enclosed in double quotation marks"
+        }
+    ],
+    "Returns": "The numeric value converted to the specified UOM",
+    "Exceptions": "Returns an error if toUnit and the initial UOM for x are not in the same UOM class toUnit x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Convert('MetricWeight', \"lb\")",
+            "description": "Convert('Ambient Temperature', \"degC\")"
+        },
+        {
+            "code": "Convert('Ambient Temperature', \"degC\")",
+            "description": "Note: PI AF substitutes deg with ° , if not otherwise found in the lookup."
+        }
+    ]
+}

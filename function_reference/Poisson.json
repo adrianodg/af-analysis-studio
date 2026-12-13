@@ -1,0 +1,20 @@
+{
+    "Name": "Poisson",
+    "Description": "Return a random number that maps a Poisson distribution with a specific mean.",
+    "Syntax": "Poisson(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "A random number that maps a Poisson distribution with a specified mean",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Poisson(15)",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

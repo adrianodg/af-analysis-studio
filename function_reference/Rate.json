@@ -1,0 +1,28 @@
+{
+    "Name": "Rate",
+    "Description": "Return the difference over time between the current value and a previously evaluated value of an attribute or (time) expression.",
+    "Syntax": "Rate(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "An attribute or (time) expression that resolves to a numeric value"
+        }
+    ],
+    "Returns": "The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation) The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation) The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation)",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Rate(‘att1’)",
+            "description": "Rate('sinusoid')"
+        },
+        {
+            "code": "Rate('sinusoid')",
+            "description": "Rate(DaySec(‘*’) + 1)"
+        },
+        {
+            "code": "Rate(DaySec(‘*’) + 1)",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

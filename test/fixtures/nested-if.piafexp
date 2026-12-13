@@ -1,0 +1,15 @@
+// AnalysisRuleVariableMapping:
+// FireOnState||CombustionDashboard|Status|Burner1FireState;
+// ValveAlarm||CombustionDashboard|Alarms|Burner1CycleValveAlarm;
+// AnalysisOutputTime:
+// TimeRule: Periodic
+// TimeRuleConfigString: Offset=0;Frequency=60
+<br>
+/_ Burner 1 combustion state machine _/
+FireOn := TagVal('Burner1|CombustionOnOff', '*');
+out1Aux := TagAvg('Burner1|CombAirFlowValve', '*-40s', '*-6s');
+FireOnState := if FireOn = 1 then TagMax('Burner2|CombAirFlowOut', '*-40s', '*-6s') else NoOutput();
+Clamped := if out1Aux > 100 then 100 else if out1Aux < 0 then 0 else out1Aux;
+ValveAlarm := if FireOn=1 and 'Burner1|CombAirCycleValvePos'<>"Open" and PrevVal('Burner1|CombAirCycleValvePos','*')="Open" and TimeEq('Burner1|CombAirCycleValvePos','*-30s','*',"Open")>20 then 1 else 0;
+State := IF 'Burner1|Mode' IN (1, 2, 3) THEN "Running" ELSE IF 'Burner1|Mode' = 0 THEN "Stopped" ELSE Exit();
+// Disabled: Debug := TagVal('Burner1|DebugVal');

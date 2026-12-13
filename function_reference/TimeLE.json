@@ -1,0 +1,27 @@
+{
+    "Name": "TimeLE",
+    "Description": "Find the total time, within a range, when an attribute value is less than or equal to a given value. Time returned is in seconds.",
+    "Syntax": "TimeLE(attname, starttime, endtime, x)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotation marks"
+        },
+        {
+            "name": "starttime",
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
+        },
+        {
+            "name": "endtime",
+            "description": "time expression representing the end of a time range enclosed in single quotes; can be a relative time (such as '+1h') in reference to an absolute starttime"
+        },
+        {
+            "name": "x",
+            "description": "The reference value of the search; must be an enumeration set (string), integer or real number"
+        }
+    ],
+    "Returns": "The total time (in seconds), within a range, when an attribute value is less than or equal to a given value",
+    "Exceptions": "None",
+    "Notes": "TimeLE interpolates between archive events, if necessary, to find the times when the point crossed the given value TimeLE Bad values are excluded from TimeLE calculation TimeLE",
+    "Example": []
+}

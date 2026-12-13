@@ -1,0 +1,28 @@
+{
+    "Name": "Exp",
+    "Description": "Return the exponential of an integer or real number. This is the number e x , where e = 2.7182818...",
+    "Syntax": "Exp(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The exponential of x x",
+    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Exp(11)",
+            "description": "[Returns 59874]"
+        },
+        {
+            "code": "Exp('att1')",
+            "description": "[Return the exponential of the value of 'att1' at trigger time]"
+        },
+        {
+            "code": "Exp(TagVal('att1','t'))",
+            "description": "[Return the exponential of the value of 'att1' at the start of day (12am) today]"
+        }
+    ]
+}

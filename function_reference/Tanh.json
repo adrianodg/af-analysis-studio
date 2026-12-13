@@ -1,0 +1,28 @@
+{
+    "Name": "Tanh",
+    "Description": "Return the hyperbolic tangent of a number.",
+    "Syntax": "Tanh(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic tangent of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Tanh(1)",
+            "description": "[Returns 0.76159]"
+        },
+        {
+            "code": "Tanh(1.1)",
+            "description": "[Returns 0.8005]"
+        },
+        {
+            "code": "Tanh('att1')",
+            "description": "[Return the hyperbolic tangent of the value of 'att1' at trigger time]"
+        }
+    ]
+}

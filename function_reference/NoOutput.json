@@ -1,0 +1,15 @@
+{
+    "Name": "NoOutput",
+    "Description": "Do not write current calculation result.",
+    "Syntax": "NoOutput()",
+    "Arguments": [],
+    "Returns": "None",
+    "Exceptions": "None",
+    "Notes": "It is important to include the parentheses after this function (use NoOutput() instead of NoOutput as NoOutput is an invalid syntax). This function applies only to the current calculation. NoOutput() NoOutput NoOutput",
+    "Example": [
+        {
+            "code": "If 'att1' < 100 or 'att1' > 200 then 'att1' else NoOutput()",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

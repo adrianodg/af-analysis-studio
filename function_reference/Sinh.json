@@ -1,0 +1,28 @@
+{
+    "Name": "Sinh",
+    "Description": "Return the hyperbolic sine of a number.",
+    "Syntax": "Sinh(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic sine of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sinh(1)",
+            "description": "[Returns 1.1752]"
+        },
+        {
+            "code": "Sinh(1.1)",
+            "description": "[Returns 1.3356]"
+        },
+        {
+            "code": "Sinh('att1')",
+            "description": "[Return the hyperbolic sine of the value of 'att1' at trigger time]"
+        }
+    ]
+}

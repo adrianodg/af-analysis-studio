@@ -1,0 +1,6 @@
+// AnalysisRuleVariableMapping:
+// Alarm||CombustionDashboard|Alarms|WeeklyOvershootAlarm;
+// AnalysisOutputTime:
+// TimeRule: Natural
+<br>
+Alarm := IF 'CombustionDashboard|Weekly|Burner1Overshooting' > 5 THEN 1 ELSE 0;

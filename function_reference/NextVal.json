@@ -1,0 +1,24 @@
+{
+    "Name": "NextVal",
+    "Description": "Find the next recorded value after a specified time.",
+    "Syntax": "NextVal(attname, t1)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute, enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "A time expression"
+        }
+    ],
+    "Returns": "The next recorded value after the specified time for the specified attribute",
+    "Exceptions": "If there is no recorded value after the specified time, the function returns an error.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "NextVal('att1', 't')",
+            "description": "[Find and return the next recorded value of 'att1' since the start of day (12am) today]"
+        }
+    ]
+}

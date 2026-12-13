@@ -1,0 +1,7 @@
+// AnalysisRuleVariableMapping:
+// Overshoot||CombustionDashboard|Weekly|Burner1Overshooting;
+// AnalysisOutputTime:
+// TimeRule: Periodic
+// TimeRuleConfigString: Offset=0;Day=Sun
+<br>
+Overshoot := TagAvg('CombustionDashboard|Daily|Burner1GasFlowMainBurnerOvershooting', '*-7d', '*');

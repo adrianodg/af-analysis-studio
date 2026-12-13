@@ -1,0 +1,32 @@
+{
+    "Name": "TagVal",
+    "Description": "Return the value of an attribute at a specified time.",
+    "Syntax": "TagVal(attname [, t1])",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "Optional: A time expression. If you omit this argument, '*' is used"
+        }
+    ],
+    "Returns": "The value of an attribute at a specified time. This value is interpolated unless the associated PI Point has the Step property set to True or the value type of the attribute cannot be interpolated (for example, if it is a string)",
+    "Exceptions": "If the associated point does not exist or has no value at the specified time, an error is returned",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagVal('att1')",
+            "description": "[Return the value of 'att1' at current time]"
+        },
+        {
+            "code": "TagVal('att1', 't+8h')",
+            "description": "[Return the value of 'att1' at 8am today]"
+        },
+        {
+            "code": "TagVal('enum_att1')",
+            "description": "[Return the value of 'enum_att1', an attribute from an enumeration set at current time]"
+        }
+    ]
+}

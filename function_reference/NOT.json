@@ -1,0 +1,20 @@
+{
+    "Name": "NOT",
+    "Description": "Return the negation of an expression. Return True if the truth value of an expression is false and False if the truth value of an expression is true.",
+    "Syntax": "NOT expression",
+    "Arguments": [
+        {
+            "name": "expression",
+            "description": "Any expression that evaluates to true or false"
+        }
+    ],
+    "Returns": "True when the expression is false and False when the expression is true True False",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "NOT (1 In (1...10))",
+            "description": "[Returns False since (1 In (1...10)) is true]"
+        }
+    ]
+}

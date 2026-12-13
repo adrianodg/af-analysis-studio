@@ -1,0 +1,20 @@
+{
+    "Name": "SecSinceChange",
+    "Description": "Return the time in seconds since an attribute value or the timestamp was updated.",
+    "Syntax": "SecSinceChange(attname)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute, enclosed in single quotation marks"
+        }
+    ],
+    "Returns": "The number of seconds since the last update of the value or a timestamp for an attribute",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "SecSinceChange('att1')",
+            "description": "[Return the number of seconds since the value of 'att1' or the timestamp was updated]"
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "Name": "Poly",
+    "Description": "Return the polynomial c 0 + c 1 x + c 2 x 2 + … +c n x n .",
+    "Syntax": "Poly(x, c0 [, ... cn])",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Variable. An integer or real number"
+        },
+        {
+            "name": "c0",
+            "description": "[, ... cn] Coefficients. There must be at least one coefficient. All must be numbers."
+        }
+    ],
+    "Returns": "The value of the polynomial",
+    "Exceptions": "If x or any coefficient is not an integer or real number, Poly returns an error value x Poly",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Poly(3, 4, 5)",
+            "description": "[Returns 19]"
+        },
+        {
+            "code": "Poly('att1', 2, 3)",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

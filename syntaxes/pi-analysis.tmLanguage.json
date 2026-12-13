@@ -1,0 +1,291 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PI Analysis",
+  "scopeName": "source.pi-analysis",
+  "patterns": [
+    {
+      "include": "#mapping-section"
+    },
+    {
+      "include": "#metadata"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#html-break"
+    },
+    {
+      "include": "#assignment-target"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "mapping-section": {
+      "name": "meta.metadata.variable-mapping.pi-analysis",
+      "begin": "^\\s*(//)\\s*(AnalysisRuleVariableMapping)\\s*(:)(.*)$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.pi-analysis"
+        },
+        "2": {
+          "name": "keyword.other.metadata.pi-analysis"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.pi-analysis"
+        },
+        "4": {
+          "name": "string.unquoted.metadata.pi-analysis"
+        }
+      },
+      "end": "^(?!\\s*//[^\\n]*\\|\\|)",
+      "patterns": [
+        {
+          "name": "meta.metadata.mapping-entry.pi-analysis",
+          "match": "^\\s*(//)\\s*([^|;\\s][^|;]*?)?\\s*(\\|\\|)\\s*([^;]*?)\\s*(;)?\\s*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.pi-analysis"
+            },
+            "2": {
+              "name": "variable.other.mapping.pi-analysis"
+            },
+            "3": {
+              "name": "punctuation.separator.mapping.pi-analysis"
+            },
+            "4": {
+              "name": "entity.other.attribute-name.output.pi-analysis"
+            },
+            "5": {
+              "name": "punctuation.terminator.mapping.pi-analysis"
+            }
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "name": "meta.metadata.header.pi-analysis",
+      "match": "^\\s*(//)\\s*(AnalysisOutputTime|TimeRule|TimeRuleConfigString)\\s*(:)(.*)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.pi-analysis"
+        },
+        "2": {
+          "name": "keyword.other.metadata.pi-analysis"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.pi-analysis"
+        },
+        "4": {
+          "name": "string.unquoted.metadata.pi-analysis"
+        }
+      }
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.underscore.pi-analysis",
+          "begin": "/_",
+          "end": "_/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.pi-analysis"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.pi-analysis"
+            }
+          }
+        },
+        {
+          "name": "comment.block.pi-analysis",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.pi-analysis"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.pi-analysis"
+            }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.pi-analysis",
+          "match": "(//).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.pi-analysis"
+            }
+          }
+        }
+      ]
+    },
+    "html-break": {
+      "name": "punctuation.separator.layout.html-break.pi-analysis",
+      "match": "(?i)<br\\s*/?>"
+    },
+    "assignment-target": {
+      "match": "^\\s*([\\p{L}_$][\\p{L}\\p{N}_]*)\\s*(:=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.assignment.pi-analysis"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.pi-analysis"
+        }
+      }
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.attribute.pi-analysis",
+          "begin": "'",
+          "end": "'|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.pi-analysis"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.pi-analysis"
+            }
+          },
+          "patterns": [
+            {
+              "name": "punctuation.separator.attribute-path.pi-analysis",
+              "match": "\\||\\\\"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.pi-analysis",
+          "begin": "\"",
+          "end": "\"|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.pi-analysis"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.pi-analysis"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.pi-analysis",
+      "match": "(?<![\\w.])(?:\\d+(?:\\.(?!\\.)\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.pi-analysis",
+          "match": "(?i)\\b(IF|THEN|ELSE)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.pi-analysis",
+          "match": "(?i)\\b(AND|OR|NOT|IN)\\b"
+        },
+        {
+          "name": "keyword.operator.arithmetic.mod.pi-analysis",
+          "match": "(?i)\\bMod\\b(?!\\s*\\()"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.pi-analysis",
+          "match": "(?i)\\b(true|false)\\b(?!\\s*\\()"
+        },
+        {
+          "name": "variable.language.placeholder.pi-analysis",
+          "match": "\\$[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.control.pi-analysis",
+          "match": "(?i)\\b(Exit|NoOutput)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.pi-analysis",
+          "match": "(?i)\\b(Abs|Acos|ArrayLength|Ascii|Asin|Atn|Atn2|Avg|BadVal|Bod|Bom|Bonm|Ceiling|Char|Compare|Concat|Contains|Convert|Cos|Cosh|Cot|Coth|Cov|Csc|Csch|Curve|Day|DaySec|DeltaValue|DigState|DigText|E|EventCount|EventFrame|Exp|FilterData|FindEq|FindGE|FindGT|FindLE|FindLT|FindNE|FirstValue|Float|Floor|Format|Frac|HasChanged|HasValueChanged|Hour|InStr|Int|InterpolatedValues|IsSet|LCase|LTrim|LastValue|Left|Len|LinRegr|Log|Log10|Logbase|MapData|Max|Median|Mid|Min|Minute|Month|NextEvent|NextVal|Noon|Normalrnd|NumOfChanges|PStDev|ParseTime|PctGood|Pi|Poisson|Poly|Pow|PrevEvent|PrevVal|RTrim|Rand|Range|Rate|RecordedValues|RecordedValuesByCount|Remainder|Right|Round|Roundfrac|SStDev|Sec|SecSinceChange|Sech|Second|Sgn|Sin|Sinh|Split|Sqr|StDev|StateNo|String|TagAvg|TagBad|TagDesc|TagEU|TagExDesc|TagMax|TagMean|TagMin|TagName|TagNum|TagSource|TagSpan|TagTot|TagTypVal|TagType|TagVal|TagZero|Tan|Tanh|Text|TimeEq|TimeGE|TimeGT|TimeLE|TimeLT|TimeNE|TimeStamp|Total|Trim|Trunc|UCase|Weekday|Year|Yearday)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.unknown.pi-analysis",
+          "match": "\\b[\\p{L}_][\\p{L}\\p{N}_]*\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "invalid.illegal.operator.pi-analysis",
+          "match": "===|!==|==|&&|\\|\\||=>|=<|&|\\||!(?!=)"
+        },
+        {
+          "name": "keyword.operator.assignment.pi-analysis",
+          "match": ":="
+        },
+        {
+          "name": "keyword.operator.range.pi-analysis",
+          "match": "\\.\\.\\.?"
+        },
+        {
+          "name": "keyword.operator.comparison.pi-analysis",
+          "match": "<=|>=|<>|!=|=|<|>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.pi-analysis",
+          "match": "\\+|-|\\*|/|\\^"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.pi-analysis",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.pi-analysis",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.parens.pi-analysis",
+          "match": "[()]"
+        }
+      ]
+    }
+  }
+}

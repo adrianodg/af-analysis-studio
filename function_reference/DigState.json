@@ -1,0 +1,28 @@
+{
+    "Name": "DigState",
+    "Description": "Convert a string into a corresponding Data Archive digital state object, either based on the attribute's digital state enumeration or on a system enumeration set values (for example, Calc Failed ). Use DigState embedded in other functions when Data Archive digital state object is required for input (such as with StateNo ) or in conjunction with other functions for comparison with digital state attributes.",
+    "Syntax": "DigState(s1 [, x])",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "A string representing a digital state in double quotes"
+        },
+        {
+            "name": "x",
+            "description": "Optional: An attribute with PI point digital state reference or of value type enumeration set. If omitted, only the system digital set is searched for the given string."
+        }
+    ],
+    "Returns": "An enumeration value",
+    "Exceptions": "If the string does not represent a digital state of the specified attribute, the function returns Calc Failed . If the attribute is omitted and string does not represent a system digital state, Calc Failed is returned. Calc Failed Calc Failed",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "'att1' > DigState(\"Program\", 'att1')",
+            "description": "[Returns True if current digital state of 'att1' is greater than the digital state represented by \"Program\" value]"
+        },
+        {
+            "code": "DigState(\"No Result\")",
+            "description": "[Construct a value with system digital state No Result ]"
+        }
+    ]
+}

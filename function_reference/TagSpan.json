@@ -1,0 +1,24 @@
+{
+    "Name": "TagSpan",
+    "Description": "For an attribute associated with a PI point, get a point's span from the point database.",
+    "Syntax": "TagSpan(attname)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
+        }
+    ],
+    "Returns": "The point's span. If the point's type is digital , returns an integer whose value is the number of digital state defined for the point. digital",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagSpan('sinusoid')",
+            "description": "[Returns 100]"
+        },
+        {
+            "code": "TagSpan('cdt158')",
+            "description": "[Returns 200]"
+        }
+    ]
+}

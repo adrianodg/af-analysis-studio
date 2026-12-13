@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    PI AF helper for AF Analysis Studio, a VS Code extension.
+
+    Build on Windows with PI AF Client installed:
+        dotnet build bridge/PiAfBridge.csproj -c Release
+    The result is bridge/bin/PiAfBridge.exe.
+
+    OSIsoft.AFSDK.dll is referenced from the local AF Client and is never
+    copied to the output: at run time it loads from the machine's GAC.
+    Override the location with -p:AfSdkPath="C:\...\OSIsoft.AFSDK.dll".
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>PiAfBridge</AssemblyName>
+    <RootNamespace>PiAfBridge</RootNamespace>
+    <Version>1.0.0</Version>
+    <LangVersion>7.3</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <OutputPath>bin\</OutputPath>
+    <AfSdkPath Condition="'$(AfSdkPath)' == ''">$(PIHOME)\AF\PublicAssemblies\4.0\OSIsoft.AFSDK.dll</AfSdkPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="OSIsoft.AFSDK">
+      <HintPath>$(AfSdkPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+</Project>

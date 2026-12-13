@@ -1,0 +1,457 @@
+{
+  "name": "af-analysis-studio",
+  "displayName": "AF Analysis Studio (Unofficial) – PI AF Analysis Tools",
+  "description": "Unofficial, community-built editor support for PI AF analysis expressions (.piafexp): parser, diagnostics, formatter, dependency tracing, and an optional PI AF connection to extract and publish analysis templates. Not affiliated with AVEVA.",
+  "version": "0.3.0",
+  "publisher": "adrianodg",
+  "license": "MIT",
+  "author": {
+    "name": "Adriano Goulart"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adrianodg/af-analysis-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adrianodg/af-analysis-studio/issues"
+  },
+  "homepage": "https://github.com/adrianodg/af-analysis-studio#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B3A5E",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "keywords": [
+    "pi af",
+    "pi system",
+    "asset analytics",
+    "analysis",
+    "performance equation",
+    "piafexp",
+    "pi builder",
+    "af sdk",
+    "expression",
+    "formatter",
+    "linter"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.piafexp"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "PI AF commands are disabled until the workspace is trusted, because they start the PI AF helper and write files. Editing, diagnostics, formatting and navigation work in any workspace.",
+      "restrictedConfigurations": [
+        "piAnalysis.af.bridgePath",
+        "piAnalysis.af.bridgeArgs"
+      ]
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "pi-analysis",
+        "aliases": [
+          "PI Analysis",
+          "PI AF Analysis"
+        ],
+        "extensions": [
+          ".piafexp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pi-analysis",
+        "scopeName": "source.pi-analysis",
+        "path": "./syntaxes/pi-analysis.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "AF Analysis Studio",
+      "properties": {
+        "piAnalysis.formatter.maxLineLength": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "description": "Maximum line length before the formatter wraps expressions."
+        },
+        "piAnalysis.formatter.indentSize": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "description": "Number of spaces used for continuation indentation."
+        },
+        "piAnalysis.formatter.normalizeHtmlBreaks": {
+          "type": "boolean",
+          "default": false,
+          "description": "Collapse repeated <br> layout markers into a single marker. Disabled by default because the markers are part of the PI Builder-compatible export."
+        },
+        "piAnalysis.diagnostics.debounceMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 0,
+          "description": "Delay before diagnostics are recomputed after an edit."
+        },
+        "piAnalysis.af.bridgePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to PiAfBridge.exe, the PI AF SDK helper (Windows only). Empty: use the helper bundled with the extension. Machine setting: a workspace cannot change it.",
+          "scope": "machine"
+        },
+        "piAnalysis.af.system": {
+          "type": "string",
+          "default": "",
+          "description": "PI System (AF server) to connect to. Empty: the PI System known to this machine, or ask when there are several."
+        },
+        "piAnalysis.af.database": {
+          "type": "string",
+          "default": "",
+          "description": "AF database to use. Empty: ask when connecting."
+        },
+        "piAnalysis.af.attributeWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn about attribute paths and mapping outputs that the element template does not have in PI AF. Uses the attributes cached from the last connection; nothing is checked before the first one."
+        },
+        "piAnalysis.af.bridgeArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments for the helper. Only needed when piAnalysis.af.bridgePath points to a launcher such as node.",
+          "scope": "machine"
+        },
+        "piAnalysis.af.attributeGroupBy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "category",
+              "template"
+            ],
+            "enumDescriptions": [
+              "A folder per attribute category, like Group by: Category in PI System Explorer.",
+              "A folder per element template that defines the attribute, like Group by: Template in PI System Explorer."
+            ]
+          },
+          "uniqueItems": true,
+          "default": [],
+          "markdownDescription": "Group the top-level attributes in the **Attributes** view, like the *Group by* check boxes in PI System Explorer. `category`: one `Category: <name>` folder per attribute category, with `Category: <None>` for attributes without one; an attribute with several categories appears in each. `template`: one `Template: <name>` folder per element template that defines the attribute. With both, template folders sit inside category folders. Empty: a flat list."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "piAnalysis.showUpstream",
+        "title": "PI Analysis: Show Upstream Dependencies"
+      },
+      {
+        "command": "piAnalysis.showDownstream",
+        "title": "PI Analysis: Show Downstream Dependencies"
+      },
+      {
+        "command": "piAnalysis.showCycles",
+        "title": "PI Analysis: Show Circular Dependencies"
+      },
+      {
+        "command": "piAnalysis.af.connect",
+        "title": "Connect",
+        "category": "PI AF",
+        "icon": "$(plug)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.disconnect",
+        "title": "Disconnect",
+        "category": "PI AF",
+        "icon": "$(debug-disconnect)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.extract",
+        "title": "Extract Analysis Templates…",
+        "category": "PI AF",
+        "icon": "$(cloud-download)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.refresh",
+        "title": "Refresh from Server",
+        "category": "PI AF",
+        "icon": "$(refresh)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.refreshExplorer",
+        "title": "Reload Elements and Attributes",
+        "category": "PI AF",
+        "icon": "$(refresh)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.groupAttributes",
+        "title": "Group Attributes By…",
+        "category": "PI AF",
+        "icon": "$(group-by-ref-type)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.insertRelative",
+        "title": "Relative",
+        "category": "PI AF",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.insertAbsolute",
+        "title": "Absolute",
+        "category": "PI AF",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.copyElementPath",
+        "title": "Copy Element Path",
+        "category": "PI AF",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.goToAnalysis",
+        "title": "Go to Analysis",
+        "category": "PI AF",
+        "icon": "$(go-to-file)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.extractTemplate",
+        "title": "Extract Analysis Templates",
+        "category": "PI AF",
+        "icon": "$(cloud-download)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.compare",
+        "title": "Compare with Server",
+        "category": "PI AF",
+        "icon": "$(diff)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.publishFile",
+        "title": "Publish Current File…",
+        "category": "PI AF",
+        "icon": "$(cloud-upload)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "piAnalysis.af.publish",
+        "title": "Publish Changed Files…",
+        "category": "PI AF",
+        "icon": "$(cloud-upload)",
+        "enablement": "isWorkspaceTrusted"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "piAnalysis.showUpstream",
+          "when": "editorLangId == pi-analysis",
+          "group": "navigation@90"
+        },
+        {
+          "command": "piAnalysis.showDownstream",
+          "when": "editorLangId == pi-analysis",
+          "group": "navigation@91"
+        },
+        {
+          "command": "piAnalysis.af.compare",
+          "when": "editorLangId == pi-analysis && resourceScheme == file",
+          "group": "piaf@1"
+        },
+        {
+          "command": "piAnalysis.af.publishFile",
+          "when": "editorLangId == pi-analysis && resourceScheme == file",
+          "group": "piaf@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "piAnalysis.af.refreshExplorer",
+          "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
+          "group": "navigation@1"
+        },
+        {
+          "command": "piAnalysis.af.extract",
+          "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
+          "group": "navigation@2"
+        },
+        {
+          "command": "piAnalysis.af.publish",
+          "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
+          "group": "navigation@3"
+        },
+        {
+          "command": "piAnalysis.af.refresh",
+          "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
+          "group": "1_sync@1"
+        },
+        {
+          "command": "piAnalysis.af.connect",
+          "when": "view == piAnalysis.afElements",
+          "group": "2_connection@1"
+        },
+        {
+          "command": "piAnalysis.af.disconnect",
+          "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
+          "group": "2_connection@2"
+        },
+        {
+          "command": "piAnalysis.af.groupAttributes",
+          "when": "view == piAnalysis.afAttributes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "piAnalysis.af.refreshExplorer",
+          "when": "view == piAnalysis.afAttributes && piAnalysis.af.connected",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "piAnalysis.af.insertRelative",
+          "when": "view == piAnalysis.afAttributes && viewItem =~ /^afAttribute/",
+          "group": "inline@1"
+        },
+        {
+          "command": "piAnalysis.af.insertAbsolute",
+          "when": "view == piAnalysis.afAttributes && viewItem == afAttribute.element",
+          "group": "inline@2"
+        },
+        {
+          "command": "piAnalysis.af.extractTemplate",
+          "when": "view == piAnalysis.afElements && viewItem == afTemplate.withAnalyses",
+          "group": "inline@1"
+        },
+        {
+          "command": "piAnalysis.af.copyElementPath",
+          "when": "view == piAnalysis.afElements && viewItem == afElement",
+          "group": "9_copy@1"
+        },
+        {
+          "command": "piAnalysis.af.goToAnalysis",
+          "when": "view == piAnalysis.afAttributes && viewItem =~ /^afAttribute\\./",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "piAnalysis.af.insertRelative",
+          "when": "false"
+        },
+        {
+          "command": "piAnalysis.af.insertAbsolute",
+          "when": "false"
+        },
+        {
+          "command": "piAnalysis.af.copyElementPath",
+          "when": "false"
+        },
+        {
+          "command": "piAnalysis.af.goToAnalysis",
+          "when": "false"
+        },
+        {
+          "command": "piAnalysis.af.extractTemplate",
+          "when": "false"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "piAf",
+          "title": "PI AF",
+          "icon": "media/pi-af.svg"
+        }
+      ]
+    },
+    "views": {
+      "piAf": [
+        {
+          "id": "piAnalysis.afElements",
+          "name": "Elements"
+        },
+        {
+          "id": "piAnalysis.afAttributes",
+          "name": "Attributes"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "piAnalysis.afElements",
+        "contents": "Not connected to a PI AF server.\n[Connect](command:piAnalysis.af.connect)\nConnecting uses the PI AF SDK and your Windows account.",
+        "when": "!piAnalysis.af.connected && isWorkspaceTrusted"
+      },
+      {
+        "view": "piAnalysis.afElements",
+        "contents": "PI AF commands are disabled in Restricted Mode because they start the PI AF helper and write files.\n[Manage Workspace Trust](command:workbench.trust.manage)",
+        "when": "!isWorkspaceTrusted"
+      }
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "vsce package --no-dependencies --allow-unused-files-pattern",
+    "vscode:prepublish": "npm run build -- --production",
+    "vsce:ls": "vsce ls --no-dependencies",
+    "build:bridge": "dotnet build bridge/PiAfBridge.csproj -c Release",
+    "package:win": "node -e \"require('fs').existsSync('bridge/bin/PiAfBridge.exe')||(console.error('bridge/bin/PiAfBridge.exe is missing: run npm run build:bridge on Windows first.'),process.exit(1))\" && vsce package --no-dependencies --allow-unused-files-pattern --target win32-x64"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.5"
+  },
+  "files": [
+    "dist/extension.js",
+    "function_reference/*.json",
+    "syntaxes/pi-analysis.tmLanguage.json",
+    "language-configuration.json",
+    "README.md",
+    "bridge/bin/PiAfBridge.exe",
+    "bridge/bin/PiAfBridge.exe.config",
+    "media/pi-af.svg",
+    "media/icon.png",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.10"
+    }
+  }
+}

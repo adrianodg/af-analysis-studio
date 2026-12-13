@@ -1,0 +1,24 @@
+{
+    "Name": "Noon",
+    "Description": "Return a timestamp for noon on the day of a given time expression.",
+    "Syntax": "Noon(t1)",
+    "Arguments": [
+        {
+            "name": "t1",
+            "description": "A time expression enclosed in single quotes"
+        }
+    ],
+    "Returns": "A timestamp corresponding to noon of the day of the input time",
+    "Exceptions": "None",
+    "Notes": "This function is useful for establishing a unique clock time independent of the length of particular days.",
+    "Example": [
+        {
+            "code": "Noon('*')",
+            "description": "[Return the timestamp for noon of current day]"
+        },
+        {
+            "code": "Noon(FindEq('att1', '-3d', '*', 50))",
+            "description": "[Return the timestamp for noon of the day when 'att1' was first equal to 50 in the past 3 days]"
+        }
+    ]
+}

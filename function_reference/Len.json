@@ -1,0 +1,24 @@
+{
+    "Name": "Len",
+    "Description": "Return the length of a string.",
+    "Syntax": "Len(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "string"
+        }
+    ],
+    "Returns": "The length of a string",
+    "Exceptions": "If the argument is not a string, returns an error value",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Len(\"String\")",
+            "description": "[Returns 6]"
+        },
+        {
+            "code": "Len('sinusoid')",
+            "description": "[Returns Calc Failed ]"
+        }
+    ]
+}

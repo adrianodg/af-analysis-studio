@@ -1,0 +1,24 @@
+{
+    "Name": "TagSource",
+    "Description": "For an attribute associated with a PI point, get a point's point source string from the point database.",
+    "Syntax": "TagSource(attname)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
+        }
+    ],
+    "Returns": "The point's point source string point source",
+    "Exceptions": "If the point does not exist, an error value is returned",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagSource('sinusoid')",
+            "description": "[Returns R]"
+        },
+        {
+            "code": "TagSource('cdt158')",
+            "description": "[Returns R]"
+        }
+    ]
+}

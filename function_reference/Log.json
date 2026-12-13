@@ -1,0 +1,24 @@
+{
+    "Name": "Log",
+    "Description": "Return the natural logarithm (base e = 2.7182818...) of an integer or real number.",
+    "Syntax": "Log(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number greater than zero"
+        }
+    ],
+    "Returns": "The natural logarithm of x x",
+    "Exceptions": "If x is zero or negative, or not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Log(14)",
+            "description": "[Returns 2.6391]"
+        },
+        {
+            "code": "Log(TagVal('att1', '14-Dec-16'))",
+            "description": "[Return the natural log of the value of 'att1' at 12:00am on Dec 14, 2016]"
+        }
+    ]
+}

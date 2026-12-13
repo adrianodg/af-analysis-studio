@@ -1,0 +1,76 @@
+{
+    "Name": "Round",
+    "Description": "Round a number or time to the nearest unit.",
+    "Syntax": "Round(x [, unit] [, roundingMode])",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Integer, real number, time expression, or time interval"
+        },
+        {
+            "name": "unit",
+            "description": "Optional. The size of the unit to round to. If x is a number, unit must be a number. If x is a time expression or time period, unit must be a time expression. If unit is omitted, the Round function rounds to the nearest even integer (for numbers) or second (for time expressions)."
+        },
+        {
+            "name": "roundingMode",
+            "description": "Optional. The type of rounding to apply. Using the string \"AwayFromZero\" applies rounding of midpoint values away from zero. Omission of this parameter, or the use of \"ToEven\", applies the default banker's rounding."
+        }
+    ],
+    "Returns": "The nearest value to x which is an integer multiple of unit. Returns the same data type as x . For more details, see the following examples. x x",
+    "Exceptions": "If x is a string, or if unit is of the wrong data type, an error value is returned. x",
+    "Notes": "The system uses a banker's rounding which rounds a number to the nearest even number. If x is time and unit is omitted, this routine has no effect: times are accurate only to a second. x Unit of measure of the argument, if it exists, is carried over to the result.",
+    "Example": [
+        {
+            "code": "Round(12.499)",
+            "description": "[Returns 12 (rounded to the nearest integer)]"
+        },
+        {
+            "code": "Round(12.5)",
+            "description": "[Returns 12 (rounded to the nearest even integer)]"
+        },
+        {
+            "code": "Round(12.5, \"AwayFromZero\")",
+            "description": "[Returns 13 (rounded up to the nearest integer)]"
+        },
+        {
+            "code": "Round (13.5)",
+            "description": "[Returns 14 (rounded to the nearest integer)]"
+        },
+        {
+            "code": "Round(13.45, 0.1)",
+            "description": "[Returns 13.4 (rounded to the nearest even number in one decimal place)]"
+        },
+        {
+            "code": "Round(13.45, 0.1, \"AwayFromZero\")",
+            "description": "[Returns 13.5 (rounded up to the nearest number in one decimal place)]"
+        },
+        {
+            "code": "Round(1285, 10)",
+            "description": "[Returns 1280 (rounded to the nearest even 10)]"
+        },
+        {
+            "code": "Round(1285, 10, \"AwayFromZero\")",
+            "description": "[Returns 1290]"
+        },
+        {
+            "code": "Round(1285, 10, \"ToEven\")",
+            "description": "[Returns 1280 (rounded to the nearest even 10)]"
+        },
+        {
+            "code": "Round('14-Dec-16 11:47:16')",
+            "description": "[Returns 14-Dec-16 11:47:16 (rounded to the nearest second)]"
+        },
+        {
+            "code": "Round('14-Dec-16 12:30', '+1h')",
+            "description": "[Returns 14-Dec-97 12:00:00 (rounded to the nearest even hour)]"
+        },
+        {
+            "code": "Round('18:47:15'-'15:00:09')",
+            "description": "[Returns 03:47:06 (rounded to the nearest second)]"
+        },
+        {
+            "code": "Round('18:45:40'-'15:15:10','+1m')",
+            "description": "[Returns 03:30:00 (rounded to the nearest minute)] Note: Rounding to the nearest day results in a timestamp of the closest day in Universal Time Coordinated (UTC) time, not local time. Use the Floor function if you want to round down to the nearest integer. Use the Ceiling function to round up to the nearest integer."
+        }
+    ]
+}

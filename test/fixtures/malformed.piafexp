@@ -1,0 +1,8 @@
+// AnalysisRuleVariableMapping:
+// good||Plant|Good;
+// broken||Plant|Broken;
+// AnalysisOutputTime:
+<br>
+good := TagVal( 'Plant|Input' ,'*' )+1;
+broken := TagVal('Plant|Input' + ;
+after   :=   good*2;

@@ -1,0 +1,24 @@
+{
+    "Name": "Mod",
+    "Description": "The modulus operator (mod) returns the remainder from the quotient of two numeric values. For x Mod y , this is the remainder from x / y .",
+    "Syntax": "x Mod y",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Any expression that evaluates to a numeric value"
+        },
+        {
+            "name": "y",
+            "description": "Any non-zero numeric value"
+        }
+    ],
+    "Returns": "Remainder from x / y x y",
+    "Exceptions": "None",
+    "Notes": "UOM of x , if it exists, is carried over to the result x",
+    "Example": [
+        {
+            "code": "11 Mod 3",
+            "description": "[Returns 2]"
+        }
+    ]
+}

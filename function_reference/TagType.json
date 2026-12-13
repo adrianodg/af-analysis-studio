@@ -1,0 +1,24 @@
+{
+    "Name": "TagType",
+    "Description": "For an attribute associated with a PI point, get a point's point type from the point database.",
+    "Syntax": "TagType(attname)",
+    "Arguments": [
+        {
+            "name": "The",
+            "description": "name of an attribute with a PI point data reference, enclosed in single quotes"
+        }
+    ],
+    "Returns": "Point type",
+    "Exceptions": "If the point does not exist, returns an error",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagType('sinusoid')",
+            "description": "[Returns Float32 ]"
+        },
+        {
+            "code": "TagType('cdm158')",
+            "description": "[Returns Digital ]"
+        }
+    ]
+}

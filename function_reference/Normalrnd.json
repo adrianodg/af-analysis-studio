@@ -1,0 +1,24 @@
+{
+    "Name": "Normalrnd",
+    "Description": "Return a random number that maps the normal distribution curve using a specified mean and standard deviation.",
+    "Syntax": "Normalrnd(x, y)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "A real number specifying the mean of the normal distribution curve"
+        },
+        {
+            "name": "y",
+            "description": "A real number specifying the standard deviation of the normal distribution curve"
+        }
+    ],
+    "Returns": "A random number that maps the normal distribution curve with a specified mean and standard deviation",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Normalrnd(300, 2.5)",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "Name": "Day",
+    "Description": "Extract the day of the month from a time expression.",
+    "Syntax": "Day(t1)",
+    "Arguments": [
+        {
+            "name": "t1",
+            "description": "time expression enclosed in single quotes"
+        }
+    ],
+    "Returns": "The day of the month of a time expression in the range 1 through 31",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Day('*')",
+            "description": "[Return what day of the month today is]"
+        },
+        {
+            "code": "Day('y')",
+            "description": "[Return what day of the month yesterday was]"
+        },
+        {
+            "code": "Day(FindEq('att1', '-28d', '*', 50))",
+            "description": "[Return what day of the month it was when the value of 'att1' was first equal to 50 in the past 28 days]"
+        }
+    ]
+}

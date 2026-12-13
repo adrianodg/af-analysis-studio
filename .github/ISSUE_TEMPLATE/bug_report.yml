@@ -1,0 +1,56 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. AF Analysis Studio is an unofficial community project; for problems with PI AF itself, contact AVEVA support.
+        **Security problems:** do not file them here. See SECURITY.md.
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidential data
+      options:
+        - label: I removed or replaced every real server, database, element, template, attribute and tag name (use names such as AFSERVER, Plant, Burner1).
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal .piafexp sample
+      description: The smallest file that shows the problem, with names replaced.
+      render: text
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Parsing / diagnostics
+        - Formatter
+        - Hover / completion / navigation
+        - Dependency tracing
+        - PI AF connection (browse, extract, refresh)
+        - PI AF publish
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Extension version, VS Code version, OS. For PI AF problems also the PI AF Client version (from the "hello" line in the PI Analysis output channel).
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output channel
+      description: Relevant lines from the "PI Analysis" output channel, with names replaced.
+      render: text

@@ -1,0 +1,24 @@
+{
+    "Name": "LTrim",
+    "Description": "Remove the leading blanks from a string.",
+    "Syntax": "LTrim(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "string"
+        }
+    ],
+    "Returns": "A string with leading blanks removed",
+    "Exceptions": "If s1 is not a string, an error value is returned. s1",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "LTrim(\" String\")",
+            "description": "[Returns \"String\"]"
+        },
+        {
+            "code": "LTrim(\"String \")",
+            "description": "[Returns \"String \"]"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "Name": "Pi",
+    "Description": "Returns the value for pi.",
+    "Syntax": "Pi()",
+    "Arguments": [],
+    "Returns": "The value for pi",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Pi()",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

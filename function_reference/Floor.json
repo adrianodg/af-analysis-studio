@@ -1,0 +1,28 @@
+{
+    "Name": "Floor",
+    "Description": "Return the nearest integer less than or equal to x .",
+    "Syntax": "Floor(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Integer or a real number, or an attribute whose value evaluates to a number at time of evaluation"
+        }
+    ],
+    "Returns": "The nearest integer less than or equal to x x",
+    "Exceptions": "Returns an error if x is a digital state, time expression, time interval or a string x",
+    "Notes": "Unit of measure of the argument, if it exists, is carried over to the result",
+    "Example": [
+        {
+            "code": "Floor(3.14)",
+            "description": "[Returns 3]"
+        },
+        {
+            "code": "Floor(-3.14)",
+            "description": "[Returns -4]"
+        },
+        {
+            "code": "Floor(TagVal('att1', '*'))",
+            "description": "[Return the nearest integer less than or equal to the current value of 'att1']"
+        }
+    ]
+}

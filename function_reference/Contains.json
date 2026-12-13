@@ -1,0 +1,40 @@
+{
+    "Name": "Contains",
+    "Description": "Determine if first string contains second string and return True or False.",
+    "Syntax": "Contains(s1, s2 [,caseSensitive])",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "Primary string"
+        },
+        {
+            "name": "s2",
+            "description": "Substring searched for in primary string"
+        },
+        {
+            "name": "caseSensitive",
+            "description": "Optional: Boolean that indicates whether the search is case sensitive. If False (or omitted), the search is not case sensitive. If True, the search is case sensitive"
+        }
+    ],
+    "Returns": "True if the primary string ( s1 ) contains the substring ( s2 ) and False otherwise s1 s2",
+    "Exceptions": "If either of the first two arguments ( s1 or s2 ) is not a string, the function returns an error value s1 s2 If the optional third argument ( caseSensitive ) is not a Boolean, the function returns an error value caseSensitive",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Contains(\"What\",\"Hat\",True)",
+            "description": "[Returns False]"
+        },
+        {
+            "code": "Contains(\"What\",\"Hat\")",
+            "description": "[Returns True]"
+        },
+        {
+            "code": "Contains(\"What\",\"at\")",
+            "description": "[Returns True]"
+        },
+        {
+            "code": "Contains(\"hat\",\"what\")",
+            "description": "[Returns False]"
+        }
+    ]
+}

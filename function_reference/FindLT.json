@@ -1,0 +1,36 @@
+{
+    "Name": "FindLT",
+    "Description": "Find the first time within a time interval when an attribute is less than a specified value.",
+    "Syntax": "FindLT(attname, starttime, endtime, x)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotation marks"
+        },
+        {
+            "name": "starttime",
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as \"-3h\") in reference to an absolute endtime"
+        },
+        {
+            "name": "endtime",
+            "description": "time expression representing the end of a time range enclosed in single quotes; can be a relative time (such as \"+1h\") in reference to an absolute starttime"
+        },
+        {
+            "name": "x",
+            "description": "Must be an integer or real number or digital state (character string), the value to search for"
+        }
+    ],
+    "Returns": "The timestamp closest to starttime within the specified interval when the attribute was less than the specified value. Returns the corresponding system digital state ( No Result , No Data , and the like) if the attribute was never less than the specified value. starttime No Result No Data",
+    "Exceptions": "None",
+    "Notes": "If needed, interpolation is done between attribute values to determine when the attribute was lower than the specified value Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp The interpolated value will be based on the values before and after the timestamp No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value If endtime is earlier than starttime , the time interval is searched backwards If needed, interpolation is done between attribute values to determine when the attribute was lower than the specified value If needed, interpolation is done between attribute values to determine when the attribute was lower than the specified value Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp the underlying PI point has step attribute turned off the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp there is no recorded value with the specified timestamp The interpolated value will be based on the values before and after the timestamp The interpolated value will be based on the values before and after the timestamp No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value If endtime is earlier than starttime , the time interval is searched backwards If endtime is earlier than starttime , the time interval is searched backwards endtime starttime",
+    "Example": [
+        {
+            "code": "FindLT('att1', 'y', 't', 40)",
+            "description": "[Return the timestamp of the first time between midnight yesterday and midnight today that 'att1' was less than 40]"
+        },
+        {
+            "code": "FindLT('att1', '-1h', '*', TagVal('att1', 'y+18h'))",
+            "description": "[Return the timestamp of the first time since an hour ago when the value of 'att1' was less than its value at 6pm yesterday]"
+        }
+    ]
+}

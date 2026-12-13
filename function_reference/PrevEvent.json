@@ -1,0 +1,24 @@
+{
+    "Name": "PrevEvent",
+    "Description": "Find the timestamp of the last recorded value before a specified time.",
+    "Syntax": "PrevEvent(attname, t1)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute, enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "A time expression"
+        }
+    ],
+    "Returns": "The timestamp of the last recorded value before the specified time for the specified attribute",
+    "Exceptions": "If there is no recorded value before the specified time, the function returns an error.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "PrevEvent('att1', '*')",
+            "description": "[Find the timestamp of the last recorded value of 'att1' before current time]"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "Name": "Text",
+    "Description": "Concatenate strings representing argument values.",
+    "Syntax": "Text(x1 [, x2, … xn])",
+    "Arguments": [
+        {
+            "name": "x1",
+            "description": "… xn Any expression of normal PI value type"
+        }
+    ],
+    "Returns": "A string that is the concatenation of strings representing the argument values.",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Text(Round('sinusoid', 1), \" is the current value of 'sinusoid' at \", '*')",
+            "description": "[Returns rounded current value of 'sinusoid' at current time]"
+        }
+    ]
+}

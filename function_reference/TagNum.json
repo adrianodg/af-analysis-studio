@@ -1,0 +1,24 @@
+{
+    "Name": "TagNum",
+    "Description": "For an attribute associated with a PI point, get a point's number from the point database.",
+    "Syntax": "TagNum(s1)",
+    "Arguments": [
+        {
+            "name": "string",
+            "description": "The name of an attribute with a PI point data reference, enclosed in double quotes"
+        }
+    ],
+    "Returns": "The point's number",
+    "Exceptions": "If the point does not exist, returns an error value",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagNum(\"sinusoid\")",
+            "description": "[Returns 1]"
+        },
+        {
+            "code": "TagNum(\"cdt158\")",
+            "description": "[Returns 3]"
+        }
+    ]
+}

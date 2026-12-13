@@ -1,0 +1,24 @@
+// AnalysisRuleVariableMapping:
+// TimeMeltingSeg||CombustionDashboard|Daily|TimeMelting;
+// out1||CombustionDashboard|Daily|Burner1GasFlowMainBurnerOvershooting;
+// out2||CombustionDashboard|Daily|Burner2GasFlowMainBurnerOvershooting;
+// Variable1||CombustionDashboard|Daily|Burner1CombAirFlowMainBurnerSP-PVUnderRange;
+// Variable2||CombustionDashboard|Daily|Burner2CombAirFlowMainBurnerSP-PVUnderRange;
+// out3||CombustionDashboard|Daily|Burner1GasFlowMainBurnerSP-PVUnderRange;
+// out4||CombustionDashboard|Daily|Burner2GasFlowMainBurnerSP-PVUnderRange;
+// AnalysisOutputTime:
+// TimeRule: Periodic
+// TimeRuleConfigString: Offset=86340;Day=Sun, Mon, Tue, Wed, Thu, Fri, Sat
+<br><br>
+ST := '*-24h';
+<br><br>
+END := '*';
+<br><br>
+TimeMeltingSeg := 86400;//TimeEq('System|CurrentFurnacePhase',ST,END,"Melting")
+out1 := TimeLT('Burner1|GasFlowError', ST, END, 'Burner1|GasFlowSP' * 0.01) / TimeMeltingSeg * 100;
+out2 := TimeLT('Burner2|GasFlowError', ST, END, 'Burner2|GasFlowSP' * 0.01) / TimeMeltingSeg * 100;
+out3 := TimeGT('Burner1|GasFlowError',ST,END,0)/TimeMeltingSeg*100;
+out4 := TimeGT('Burner2|GasFlowError',ST,END,0)/TimeMeltingSeg*100;
+Variable1 := TimeGT('Burner1|CombAirFlowSP-PV',ST,END,0)/TimeMeltingSeg*100;
+Variable2 := TimeGT('Burner2|CombAirFlowSP-PV',ST,END,0)/TimeMeltingSeg*100;
+<br>

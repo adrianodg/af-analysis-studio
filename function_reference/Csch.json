@@ -1,0 +1,28 @@
+{
+    "Name": "Csch",
+    "Description": "Return the hyperbolic cosecant of a number.",
+    "Syntax": "Csch(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic cosecant of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Csch(1)",
+            "description": "[Returns 0.85092]"
+        },
+        {
+            "code": "Csch(1.1)",
+            "description": "[Returns 0.748]"
+        },
+        {
+            "code": "Csch('att1')",
+            "description": "[Return the hyperbolic cosecant of the value of 'att1' at trigger time]"
+        }
+    ]
+}

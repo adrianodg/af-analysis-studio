@@ -1,0 +1,32 @@
+{
+    "Name": "IsSet",
+    "Description": "For an attribute associated with a PI point, determine if the point is annotated, substituted, or questionable.",
+    "Syntax": "IsSet(attname, select)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "An attribute associated with a PI point of value type integer, real number, enumeration value, or string"
+        },
+        {
+            "name": "select",
+            "description": "A string but only the first character is considered: \"a\" for annotate, \"s\" for substituted and \"q\" for questionable. Not case-sensitive."
+        }
+    ],
+    "Returns": "True or False",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "IsSet('att1', \"a\")",
+            "description": "[Returns True if the value of 'att1' is annotated]"
+        },
+        {
+            "code": "IsSet('att1', \"s\")",
+            "description": "[Returns True if the value of 'att1' is substituted]]"
+        },
+        {
+            "code": "IsSet('att1', \"q\")",
+            "description": "[Returns True if the value of 'att1' is questionable]"
+        }
+    ]
+}

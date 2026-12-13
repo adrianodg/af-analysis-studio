@@ -1,0 +1,24 @@
+{
+    "Name": "Log10",
+    "Description": "Return the base 10 logarithm of an integer or real number.",
+    "Syntax": "Log10(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number greater than zero"
+        }
+    ],
+    "Returns": "The base 10 logarithm of x x",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Log10(100)",
+            "description": "[Returns 2]"
+        },
+        {
+            "code": "Log10(TagVal('att1', '14-Dec-16'))",
+            "description": "[Return the base 10 logarithm of the value of 'att1' at 12:00am on Dec 14, 2016]"
+        }
+    ]
+}

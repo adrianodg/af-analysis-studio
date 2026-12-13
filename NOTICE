@@ -1,0 +1,46 @@
+AF Analysis Studio
+Copyright (c) 2026 Adriano Goulart
+
+Unofficial project
+------------------
+AF Analysis Studio is an independent, community-built project. It is not
+affiliated with, endorsed by, sponsored by or supported by AVEVA Group
+Limited or any of its affiliates. For support with AVEVA products, contact
+AVEVA.
+
+Trademarks
+----------
+AVEVA, PI System, PI Server, PI Asset Framework (PI AF), PI AF SDK,
+PI System Explorer, PI Builder and Asset Analytics are trademarks or
+registered trademarks of AVEVA Group Limited or its affiliates. OSIsoft is a
+trademark of AVEVA Group Limited or its affiliates. All other trademarks are
+the property of their respective owners. They are used here only to describe
+the products this extension works with.
+
+Function reference (not under the MIT License)
+-----------------------------------------------
+The files in function_reference/*.json contain function descriptions,
+syntax, argument descriptions and examples taken from the AVEVA PI Server
+documentation for Asset Analytics expression functions
+(https://docs.aveva.com/). That text is (c) AVEVA Group Limited or its
+affiliates and is NOT licensed under the MIT License of this project. It is
+included only to show function help inside the editor.
+
+The extension works without these files: delete the function_reference/
+folder (or its contents) and everything except function help keeps working.
+Rights holders who want the files removed can open an issue in the
+repository, and the files will be removed.
+
+PI AF SDK
+---------
+The optional PI AF helper (bridge/) is compiled against OSIsoft.AFSDK.dll from
+a locally installed PI AF Client. The AF SDK is not part of this project and
+is never redistributed: the helper references it from the PI AF Client
+installation, and the packaged extension does not contain it. Using the
+PI AF features requires your own licensed PI AF Client.
+
+Third-party software
+--------------------
+The packaged extension has no runtime npm dependencies. Development tools
+(TypeScript, esbuild, ESLint, vitest, vsce) are used under their own licenses
+and are not distributed with the extension.

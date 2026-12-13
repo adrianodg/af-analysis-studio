@@ -1,0 +1,28 @@
+{
+    "Name": "Sech",
+    "Description": "Return the hyperbolic secant of a number.",
+    "Syntax": "Sech(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic secant of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sech(1)",
+            "description": "[Returns 0.64805]"
+        },
+        {
+            "code": "Sech(1.1)",
+            "description": "[Returns 0.59933]"
+        },
+        {
+            "code": "Sech('att1')",
+            "description": "[Return the hyperbolic secant of the value of 'att1' at trigger time]"
+        }
+    ]
+}

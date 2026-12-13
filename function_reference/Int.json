@@ -1,0 +1,36 @@
+{
+    "Name": "Int",
+    "Description": "Return the integer part of an integer or real number.",
+    "Syntax": "Int(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Number, Boolean, numeric string, timespan, or an attribute whose value evaluates to a number at time of evaluation"
+        }
+    ],
+    "Returns": "If x is a number, the integer part of x is returned. If x is a string, it is first converted into a number. If x is a timespan , the number of seconds from 12:00am January 1, 1970 is returned x x x x timespan",
+    "Exceptions": "Returns error if the variable is not assigned",
+    "Notes": "Int('*') returns UTC time in seconds from 12:00am January 1, 1970 Int('*')",
+    "Example": [
+        {
+            "code": "Int('att1')",
+            "description": "[Return the integer part of the value of 'att1' at current time]"
+        },
+        {
+            "code": "Int('*'-'t')",
+            "description": "[Return how many seconds have passed since the start of day today]"
+        },
+        {
+            "code": "Int(2.1)",
+            "description": "[Returns 2]"
+        },
+        {
+            "code": "Int(\"2.1\")",
+            "description": "[First converts the string to a number and returns 2]"
+        },
+        {
+            "code": "Int(true)",
+            "description": "[Returns 1]"
+        }
+    ]
+}

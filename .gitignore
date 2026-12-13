@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.vsix
+confidential_examples/
+af_database_connection/
+.DS_Store
+bridge/bin/
+bridge/obj/
+group_by/

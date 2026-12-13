@@ -1,0 +1,24 @@
+{
+    "Name": "FilterData",
+    "Description": "Get all the values in an array that satisfy a given condition.",
+    "Syntax": "FilterData(a1, condition($val))",
+    "Arguments": [
+        {
+            "name": "a1",
+            "description": "a variable representing the array to operate on"
+        },
+        {
+            "name": "condition($val)",
+            "description": "any supported PE statement, as a function of $val , that returns a true or false. $val is a placeholder for each value in the array"
+        }
+    ],
+    "Returns": "An array of all the values that satisfy the given condition",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "FilterData(Data, (NOT BadVal($val) AND $val > 50))",
+            "description": "[From an array named Data , return a new array of values where none are bad values and all are greater than 50]"
+        }
+    ]
+}

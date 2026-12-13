@@ -1,0 +1,28 @@
+{
+    "Name": "PrevVal",
+    "Description": "Find the last recorded value before a specified time.",
+    "Syntax": "PrevVal(attname, t1)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute, enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "A time expression"
+        }
+    ],
+    "Returns": "The last recorded value before the specified time for the specified attribute",
+    "Exceptions": "If there is no recorded value before the specified time, the function returns an error.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "PrevVal('att1', '*')",
+            "description": "[Find and return the last recorded value of 'att1' before current time]"
+        },
+        {
+            "code": "PrevVal('att1', '15-Mar-17')",
+            "description": "[Find and return the last recorded value of 'att1' before start of day (12am) March 15th, 2017]"
+        }
+    ]
+}

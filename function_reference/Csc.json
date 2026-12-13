@@ -1,0 +1,28 @@
+{
+    "Name": "Csc",
+    "Description": "Return the trigonometric cosecant of a number.",
+    "Syntax": "Csc(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The cosecant of x x",
+    "Exceptions": "If x is not a number, returns an error x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Csc(1)",
+            "description": "[Returns 1.1884]"
+        },
+        {
+            "code": "Csc(1.1)",
+            "description": "[Returns 0.7487]"
+        },
+        {
+            "code": "Csc('att1')",
+            "description": "[Return the trigonometric cosecant of the value of 'att1' at trigger time]"
+        }
+    ]
+}

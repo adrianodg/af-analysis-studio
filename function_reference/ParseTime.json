@@ -1,0 +1,44 @@
+{
+    "Name": "ParseTime",
+    "Description": "Translate a PI time expression to a timestamp. Use regular time expression inside single quotes for better performance.",
+    "Syntax": "ParseTime(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "A character string or an array of strings in PI time format, enclosed in double quotes"
+        }
+    ],
+    "Returns": "The timestamp corresponding to s1 s1",
+    "Exceptions": "If s1 is not a character string, or if there is a syntax error, returns an error value. s1 If the array does not consist of strings in a time format, returns an error.",
+    "Notes": "Use of the time expression '01-Jan-2018' over the string \"01-Jan-2018\" is strongly recommended.",
+    "Example": [
+        {
+            "code": "ParseTime(Concat(\"12\", \"-31\", \"-16\"))",
+            "description": "[Returns 12/31/2016 12:00:00 AM, which is the same as '12/31/16']"
+        },
+        {
+            "code": "ParseTime(\"14-Dec-16\")",
+            "description": "[Renders the same result as '14-Dec-16'. Use only when string operations are necessary]"
+        },
+        {
+            "code": "ParseTime(\"*\")",
+            "description": "[Renders the same result as '*'. Use only when string operations are necessary]"
+        },
+        {
+            "code": "ParseTime(Variable1)",
+            "description": "[Renders the array results in a proper PI Time format, assuming today is 3/14/18]",
+            "table": [
+                {
+                    "Name": "Variable1",
+                    "Expression": "'TimeStringArray'",
+                    "Value at Evaluation": "[t, t+3h, t+14h]"
+                },
+                {
+                    "Name": "Variable 2",
+                    "Expression": "ParseTime(Variable1)",
+                    "Value at Evaluation": "[3/14/2018 12:00:00 AM, 3/14/2018 3:00:00 AM, 3/14/2018 2:00:00 PM]"
+                }
+            ]
+        }
+    ]
+}

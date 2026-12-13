@@ -1,0 +1,24 @@
+{
+    "Name": "DigText",
+    "Description": "Obtain the text corresponding to the digital state.",
+    "Syntax": "DigText(digstate)",
+    "Arguments": [
+        {
+            "name": "digstate",
+            "description": "An argument that evaluates to a digital state"
+        }
+    ],
+    "Returns": "The text for the digital state",
+    "Exceptions": "Returns an error if the argument is not a digital state",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "DigText(TagVal('enum_att1', 'y'))",
+            "description": "[Returns the digital state value in string]"
+        },
+        {
+            "code": "DigText('enum_att1')",
+            "description": "[Returns digital state value in string. Returns an error message if 'enum_att1' is not a PI point attribute with digital state value]"
+        }
+    ]
+}

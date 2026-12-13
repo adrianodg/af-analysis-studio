@@ -1,0 +1,24 @@
+{
+    "Name": "FirstValue",
+    "Description": "Get the first value in an array that satisfies a given condition.",
+    "Syntax": "FirstValue(a1 [, condition($val)])",
+    "Arguments": [
+        {
+            "name": "a1",
+            "description": "a variable representing the array to operate on"
+        },
+        {
+            "name": "condition($val)",
+            "description": "any supported PE statement, as a function of $val , that returns a true or false. $val is a placeholder for each value in the array"
+        }
+    ],
+    "Returns": "The first value that satisfies the given condition",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "FirstVal(Data, $val < 90)",
+            "description": "[From the array named Data , return the first value in the array that is less than 90]"
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "Name": "HasChanged",
+    "Description": "Return True if an attribute has had any event in the specified time period; otherwise return False.",
+    "Syntax": "HasChanged(attname, t1)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "The start of a time period ending at execution time; can be any relative time expression in single quotation marks (such as 't - 4h')"
+        }
+    ],
+    "Returns": "True if attname has any event in the specified time period; otherwise returns False attname",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "HasChanged('att1', 't-4h')",
+            "description": "[Returns True if 'att1' received any updates since 8 p.m. last night, regardless of whether the update changed the actual attribute value]"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "Name": "StDev",
+    "Description": "Find the time-weighted or event-weighted standard deviation of values for an attribute from a specified time range.",
+    "Syntax": "StDev(attname, starttime, endtime [, pctgood, calculationBasis])",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "attribute with time series data (such as PI point data reference) enclosed in single quotes"
+        },
+        {
+            "name": "starttime",
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as'-3h') in reference to an absolute endtime"
+        },
+        {
+            "name": "endtime",
+            "description": "time expression representing the end of a time range enclosed in single quotes; can be a relative time (such as '+1h') in reference to an absolute starttime"
+        },
+        {
+            "name": "pctgood",
+            "description": "Optional. Time-weighted or event-weighted minimum time percentage during a specified time range for which the attribute had good values"
+        },
+        {
+            "name": "calculationBasis",
+            "description": "Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted"
+        }
+    ],
+    "Returns": "The time-weighted or event-weighted standard deviation for attribute values from the specified time range",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error is returned pctgood",
+    "Notes": "Bad values are excluded from StDev calculation In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Bad values are excluded from StDev calculation Bad values are excluded from StDev calculation StDev In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good In order to configure an optional parameter, any previous optional parameter must be specified Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Example": [
+        {
+            "code": "StDev('att1', 't', '+1h')",
+            "description": "[Return the time-weighted standard deviation of values for 'att1' between 12:00 and 1:00am today]"
+        },
+        {
+            "code": "StDev('att1', 't', '+1h', 80)",
+            "description": "[Return the time-weighted standard deviation of values for 'att1' between 12:00 and 1:00am today when at least 80% of the values were good]"
+        },
+        {
+            "code": "StDev('att1', 't', '+1h', 80, \"EventWeighted\")",
+            "description": "[Return the event-weighted standard deviation of values for 'att1' between 12:00 and 1:00am today when at least 80% of the values were good]"
+        }
+    ]
+}

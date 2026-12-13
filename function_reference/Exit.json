@@ -1,0 +1,15 @@
+{
+    "Name": "Exit",
+    "Description": "Stop the analysis from running further evaluation.",
+    "Syntax": "Exit()",
+    "Arguments": [],
+    "Returns": "None",
+    "Exceptions": "None",
+    "Notes": "It is important to include the parentheses after this function. Use Exit() instead of Exit. Suppose you have multiple expressions within a single analysis or a sequence of analyses that forms a dependency chain. The calculation ends when it hits Exit. Unlike Exit, which immediately exits out of the analysis, NoOutput will continue until it goes through every expression in an analysis. It is important to include the parentheses after this function. Use Exit() instead of Exit. It is important to include the parentheses after this function. Use Exit() instead of Exit. Suppose you have multiple expressions within a single analysis or a sequence of analyses that forms a dependency chain. The calculation ends when it hits Exit. Suppose you have multiple expressions within a single analysis or a sequence of analyses that forms a dependency chain. The calculation ends when it hits Exit. Unlike Exit, which immediately exits out of the analysis, NoOutput will continue until it goes through every expression in an analysis. Unlike Exit, which immediately exits out of the analysis, NoOutput will continue until it goes through every expression in an analysis. NoOutput",
+    "Example": [
+        {
+            "code": "IF 'att1' < 100 OR 'att1' > 200 THEN 'att1' ELSE Exit()",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

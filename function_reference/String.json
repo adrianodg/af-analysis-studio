@@ -1,0 +1,32 @@
+{
+    "Name": "String",
+    "Description": "Convert any value to a string.",
+    "Syntax": "String(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Any expression that is of normal PI value type"
+        }
+    ],
+    "Returns": "The string representing the value argument",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "String(\"Hello, PI user!\")",
+            "description": "[Returns \"Hello, PI user!\"]"
+        },
+        {
+            "code": "String(12.23)",
+            "description": "[Returns \"12.23\"]"
+        },
+        {
+            "code": "String('sinusoid')",
+            "description": "[Return current value of 'sinusoid' in string]"
+        },
+        {
+            "code": "String('*')",
+            "description": "[Return the current time in string]"
+        }
+    ]
+}

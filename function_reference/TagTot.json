@@ -1,0 +1,35 @@
+{
+    "Name": "TagTot",
+    "Description": "The TagTot expression function finds the time-weighted (time integral) or event-weighted totalized value of an attribute's values over a specified time range, optionally converting the totalized value from its current unit of measure (UOM) to a specified UOM in same class. Time-weighted values are interpolated at time boundaries when possible and extrapolated otherwise.",
+    "Syntax": "TagTot(attname, starttime, endtime [, toUnit, pctgood, calculationBasis])",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "attribute with time series data (such as PI point data reference) enclosed in single quotes"
+        },
+        {
+            "name": "starttime",
+            "description": "time expression representing the beginning of a time range enclosed in single quotes; can be a relative time (such as '-3h') in reference to an absolute endtime"
+        },
+        {
+            "name": "endtime",
+            "description": "time expression representing the end of a time range enclosed in single quotes; can be a relative time (such as '+1h') in reference to an absolute starttime"
+        },
+        {
+            "name": "toUnit",
+            "description": "Optional. The UOM to which the totalized value is converted. The specified UOM must be compatible with the UOM of the input attribute. Specifying an empty string (\"\") produces the same result as if no UOM were specified."
+        },
+        {
+            "name": "pctgood",
+            "description": "Optional. Time-weighted or event-weighted minimum time percentage over a specified time range for which the attribute had good values"
+        },
+        {
+            "name": "calculationBasis",
+            "description": "Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted."
+        }
+    ],
+    "Returns": "The time-weighted (time integral) or event-weighted totalized value of an attribute's values over a specified time range. Time-weighted values are interpolated at time boundaries when possible and extrapolated otherwise.",
+    "Exceptions": "If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error value is returned. If the specified UOM for conversion is incompatible with the UOM of the input attribute, an error value is returned. For example, if the UOM of the input attribute is gallons/minute, and the UOM for conversion is \"m\" (meters), then an error is returned. If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error value is returned. If the attribute has no good values or the pctgood minimum is not reached for the given time range, an error value is returned. pctgood If the specified UOM for conversion is incompatible with the UOM of the input attribute, an error value is returned. For example, if the UOM of the input attribute is gallons/minute, and the UOM for conversion is \"m\" (meters), then an error is returned. If the specified UOM for conversion is incompatible with the UOM of the input attribute, an error value is returned. For example, if the UOM of the input attribute is gallons/minute, and the UOM for conversion is \"m\" (meters), then an error is returned.",
+    "Notes": "In case toUnit is not specified, the system chooses a scale factor such that the integral is correct only if the flow is expressed in units per day. If the flow is expressed in units per hour, or per some other time unit, you must multiply this result by a conversion factor. The conversion factor equals the number of actual flow time units in a day. For instance, if you totalize values measured in gallons per minute, multiply the result of TagTot by 1440 to get the answer in gallons. This conversion factor is not related to the time period you are totalizing over; it is strictly a function of the attribute's engineering units. Bad values are excluded from TagTot calculation. When the percentage of good data is less than 100%, TagTot determines the total based on good data and divides the fraction of good data in the interval. The time period during which the data is bad is ignored when calculating the total. In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the value is good. In case toUnit is not specified, the system chooses a scale factor such that the integral is correct only if the flow is expressed in units per day. If the flow is expressed in units per hour, or per some other time unit, you must multiply this result by a conversion factor. The conversion factor equals the number of actual flow time units in a day. In case toUnit is not specified, the system chooses a scale factor such that the integral is correct only if the flow is expressed in units per day. If the flow is expressed in units per hour, or per some other time unit, you must multiply this result by a conversion factor. The conversion factor equals the number of actual flow time units in a day. toUnit For instance, if you totalize values measured in gallons per minute, multiply the result of TagTot by 1440 to get the answer in gallons. This conversion factor is not related to the time period you are totalizing over; it is strictly a function of the attribute's engineering units. For instance, if you totalize values measured in gallons per minute, multiply the result of TagTot by 1440 to get the answer in gallons. This conversion factor is not related to the time period you are totalizing over; it is strictly a function of the attribute's engineering units. TagTot Bad values are excluded from TagTot calculation. Bad values are excluded from TagTot calculation. TagTot When the percentage of good data is less than 100%, TagTot determines the total based on good data and divides the fraction of good data in the interval. The time period during which the data is bad is ignored when calculating the total. When the percentage of good data is less than 100%, TagTot determines the total based on good data and divides the fraction of good data in the interval. The time period during which the data is bad is ignored when calculating the total. TagTot In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the value is good. In order to configure an optional parameter, any previous optional parameter must be specified. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the value is good. Note: PctGood",
+    "Example": []
+}

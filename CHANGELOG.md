@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to AF Analysis Studio are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-04
+
+First public release, as **AF Analysis Studio**.
+
+### Added
+
+- Parser for the whole `.piafexp` export: variable mappings, output time,
+  time rule and its configuration, `<br>` markers, `:=` assignments and all
+  comment styles, with lossless round trips including mixed line endings.
+- Diagnostics with recovery: syntax errors, operators from other languages,
+  unknown functions, bare `Exit`/`NoOutput`, variables used before their
+  definition, duplicate or dangling output mappings.
+- AST-based formatter that keeps quotes, casing, comments, metadata and
+  `<br>` markers. Format Document and Format Selection.
+- Hover documentation, completion, outline, go to definition, find
+  references across analyses.
+- Workspace dependency index: upstream and downstream tracing through mapped
+  outputs, and cycle detection.
+- PI AF connection on Windows through the PI AF SDK: browse elements,
+  element templates and attributes; insert relative or absolute attribute
+  paths; extract analysis templates; refresh from the server; compare and
+  publish analysis templates back, with dry run, verification and restore.
+- Attribute completion, hover and missing-attribute warnings from the
+  attributes cached at the last connection.
+
+### Security
+
+- `piAnalysis.af.bridgePath` and `piAnalysis.af.bridgeArgs` are machine
+  settings that a workspace cannot set; PI AF commands are disabled in
+  untrusted workspaces.
+- The sync manifest (`.piaf/sync.json`) cannot point outside the workspace
+  folder.
+
+[Unreleased]: https://github.com/adrianodg/af-analysis-studio/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/adrianodg/af-analysis-studio/releases/tag/v0.3.0

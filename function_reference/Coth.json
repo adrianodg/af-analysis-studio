@@ -1,0 +1,28 @@
+{
+    "Name": "Coth",
+    "Description": "Return the hyperbolic cotangent of a number.",
+    "Syntax": "Coth(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic cotangent of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Coth(1)",
+            "description": "[Returns 1.313]"
+        },
+        {
+            "code": "Coth(1.1)",
+            "description": "[Returns 1.2492]"
+        },
+        {
+            "code": "Coth('att1')",
+            "description": "[Return the hyperbolic cotangent of the value of 'att1' at trigger time]"
+        }
+    ]
+}

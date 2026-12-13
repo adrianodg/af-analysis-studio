@@ -1,0 +1,28 @@
+{
+    "Name": "Frac",
+    "Description": "Return the fractional part of a real number. Returns 0 for integers.",
+    "Syntax": "Frac(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The fractional part of x x",
+    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Notes": "By definition: Int(x) + Frac(x) = x Int(x) + Frac(x) = x Unit of measure of the argument, if it exists, is carried over to the result",
+    "Example": [
+        {
+            "code": "Frac(1)",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "Frac(1.3)",
+            "description": "[Returns 0.3]"
+        },
+        {
+            "code": "Frac(TagVal('att1', '*'))",
+            "description": "[Return the fractional part of the value of 'att1' at current time.]"
+        }
+    ]
+}

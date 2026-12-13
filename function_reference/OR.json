@@ -1,0 +1,24 @@
+{
+    "Name": "OR",
+    "Description": "The logical disjunction of two expressions that returns True if either expression is true and False if both are false.",
+    "Syntax": "expression1 OR expression2",
+    "Arguments": [
+        {
+            "name": "expression1",
+            "description": "Any expression that evaluates to true or false"
+        },
+        {
+            "name": "expression2",
+            "description": "Any expression that evaluates to true or false"
+        }
+    ],
+    "Returns": "True if either expression is true and False if both are false True False",
+    "Exceptions": "None",
+    "Notes": "If the inputs are numeric, OR can do bitwise operations. OR",
+    "Example": [
+        {
+            "code": "('att1' > 50) OR ('att2' = \"good\")",
+            "description": "Please log in to submit feedback."
+        }
+    ]
+}

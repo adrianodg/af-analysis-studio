@@ -1,0 +1,28 @@
+{
+    "Name": "Char",
+    "Description": "Build a string from ASCII character codes.",
+    "Syntax": "Char(x1, ... xn)",
+    "Arguments": [
+        {
+            "name": "x1,",
+            "description": "... xn Integers"
+        }
+    ],
+    "Returns": "A string built from the 80 character codes",
+    "Exceptions": "Returns an error if an argument is not a number",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Char(80, 73)",
+            "description": "[Returns \"PI\"]"
+        },
+        {
+            "code": "Char(65)",
+            "description": "[Returns \"A\"]"
+        },
+        {
+            "code": "Char(5 * 10)",
+            "description": "[Returns \"2\"]"
+        }
+    ]
+}

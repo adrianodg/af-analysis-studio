@@ -1,0 +1,28 @@
+{
+    "Name": "Atn2",
+    "Description": "Return the inverse tangent (arctan) of a tangent value a/b. The inverse tangent is the angle measured in radians from the positive x-axis to a line whose endpoints are the origin and the Cartesian coordinates (b, a).",
+    "Syntax": "Atn2(x, y)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "An integer or real number"
+        },
+        {
+            "name": "y",
+            "description": "A non-zero integer or real number"
+        }
+    ],
+    "Returns": "The inverse tangent in radians of the tangent value x/y",
+    "Exceptions": "Returns an error if x or y is not an integer or real number x y",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "[Returns 0.46365] Atn2('att1', 'att2')",
+            "description": "None"
+        },
+        {
+            "code": "[Return the inverse tangent in radians of the tangent value 'att1'/'att2' at trigger time] Atn2(TagVal('att1','y+8h'), TagVal('att2', 'y+8h'))",
+            "description": "None"
+        }
+    ]
+}

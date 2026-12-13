@@ -1,0 +1,28 @@
+{
+    "Name": "Cot",
+    "Description": "Return the trigonometric cotangent of a number.",
+    "Syntax": "Cot(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The cotangent of x x",
+    "Exceptions": "If x is not a number, returns an error x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Cot(1)",
+            "description": "[Returns 0.64209]"
+        },
+        {
+            "code": "Cot(1.1)",
+            "description": "[Returns 0.50897]"
+        },
+        {
+            "code": "Cot",
+            "description": "('att1') [Return the trigonometric cotangent of the value of 'att1' at trigger time]"
+        }
+    ]
+}

@@ -1,0 +1,3 @@
+// AnalysisRuleVariableMapping:
+// a||Loop|A;
+a := 'Loop|B' + 1;

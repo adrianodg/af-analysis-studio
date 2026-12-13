@@ -1,0 +1,24 @@
+{
+    "Name": "TagZero",
+    "Description": "For an attribute with a PI point data reference, get a PI point's \"zero\" value from the point database.",
+    "Syntax": "TagZero(attname)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
+        }
+    ],
+    "Returns": "The point's zero value. If the point type is integer or real number, this is a number; if the point's type is digital, this is a digital state (character string)",
+    "Exceptions": "If the point does not exist, returns an error",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "TagZero('sinusoid')",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "TagZero('cdt158')",
+            "description": "[Returns 50]"
+        }
+    ]
+}

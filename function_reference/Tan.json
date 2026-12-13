@@ -1,0 +1,28 @@
+{
+    "Name": "Tan",
+    "Description": "Return the trigonometric tangent of a number.",
+    "Syntax": "Tan(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The tangent of x . x",
+    "Exceptions": "If x is not a number, returns an error x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Tan(1)",
+            "description": "[Returns 1.5574]"
+        },
+        {
+            "code": "Tan(1.1)",
+            "description": "[Returns 1.9648]"
+        },
+        {
+            "code": "Tan('att1')",
+            "description": "[Return the trigonometric tangent of the value of 'att1' at trigger time]"
+        }
+    ]
+}

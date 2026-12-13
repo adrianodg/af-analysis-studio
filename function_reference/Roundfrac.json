@@ -1,0 +1,44 @@
+{
+    "Name": "Roundfrac",
+    "Description": "Round a numeric value x to y decimal places.",
+    "Syntax": "Roundfrac(x, y [,roundingMode] )",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer, real number or time expression"
+        },
+        {
+            "name": "y",
+            "description": "Integer that specifies the number of decimal places to round x to"
+        },
+        {
+            "name": "roundingMode",
+            "description": "Optional. The type of rounding to apply. Using the string \"AwayFromZero\" applies rounding of midpoint values away from zero. Omission of this parameter, or the use of \"ToEven\", applies the default banker's rounding"
+        }
+    ],
+    "Returns": "The value of x rounded to y decimal places. Returns the same data type as x . For more details, see the examples x",
+    "Exceptions": "If x is a string, neither a numeric value nor a time expression, returns an error x",
+    "Notes": "The system uses a banker's rounding which rounds a number to the nearest even number. Unit of measure of the argument, if it exists, is carried over to the result. If x is time and unit is omitted, this routine has no effect: times are accurate only to 1 second. x",
+    "Example": [
+        {
+            "code": "Roundfrac (Pi(), 4)",
+            "description": "[Returns 3.1416 ]"
+        },
+        {
+            "code": "Roundfrac (0.005, 2)",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "Roundfrac (0.005, 2, \"ToEven\")",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "Roundfrac (0.005, 2, \"AwayFromZero\")",
+            "description": "[Returns 0.01]"
+        },
+        {
+            "code": "Roundfrac (TagVal('att1'), 2)",
+            "description": "[Return the value of 'att1' rounded to 2 decimal places]"
+        }
+    ]
+}

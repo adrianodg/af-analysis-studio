@@ -1,0 +1,52 @@
+{
+    "Name": "Compare",
+    "Description": "Compare two strings using wildcard characters (\"*\" and \"?\") or compare two operands using logical operators and deadband value.",
+    "Syntax": "Compare {[(s1, s2 [, caseSensitive])]|[x1, x2, op, deadband]}",
+    "Arguments": [
+        {
+            "name": "s1,",
+            "description": "s2 string (s2 can contain wildcard characters)"
+        },
+        {
+            "name": "caseSensitive",
+            "description": "Optional flag indicating if the comparison is case sensitive. If False (the default), the comparison is not case-sensitive. If True, the comparison is case-sensitive"
+        },
+        {
+            "name": "x1,",
+            "description": "x2 Numeric value (integer or real number) or time expression"
+        },
+        {
+            "name": "op",
+            "description": "An operator used for comparison. Must be one of the following operators, or a variable defined as one of these: <, >, <=, >="
+        },
+        {
+            "name": "deadband",
+            "description": "Numeric value (integer or real number) or timespan. Deadband specifies a buffer (tolerance) around x2 and prevents repeated alerts when the value fluctuates within the deadband range"
+        }
+    ],
+    "Returns": "True if s1 = s2 True if x1 <op> x2 is true, and uses deadband value for subsequent evaluations True if s1 = s2 True if s1 = s2 s1 s2 True if x1 <op> x2 is true, and uses deadband value for subsequent evaluations True if x1 <op> x2 is true, and uses deadband value for subsequent evaluations x1 x2 deadband False otherwise",
+    "Exceptions": "Wildcard characters in s1 are treated literally and not as wildcards s1 The deadband value is applied to x2 , not x1 x2 x1",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Compare('att1', 100, \"<=\", 5)",
+            "description": "[Returns True if 'att1' is less than or equal to 100, and uses the deadband value of 5 for subsequent evaluations]"
+        },
+        {
+            "code": "Compare(\"What\", \"what\", True)",
+            "description": "[Returns False]"
+        },
+        {
+            "code": "Compare(\"b\", \"a\")",
+            "description": "[Returns False]"
+        },
+        {
+            "code": "Compare(\"What\", \"wha?\")",
+            "description": "[Returns True]"
+        },
+        {
+            "code": "Compare(\"What\", \"wh\")",
+            "description": "[Returns False]"
+        }
+    ]
+}

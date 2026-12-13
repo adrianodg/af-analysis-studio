@@ -1,0 +1,44 @@
+{
+    "Name": "InStr",
+    "Description": "Return the location within a string where a sub-string match is first found.",
+    "Syntax": "InStr([start,] s1, s2 [,caseSensitive])",
+    "Arguments": [
+        {
+            "name": "start",
+            "description": "Optional: An integer specifying which character in s1 to start the comparison. Must be larger than or equal to 1."
+        },
+        {
+            "name": "s1,",
+            "description": "s2 Two strings to be compared."
+        },
+        {
+            "name": "caseSensitive",
+            "description": "Optional: A flag indicating if the comparison is case-sensitive. If 0 (the default) the comparison is case-insensitive, if 1, the comparison is case-sensitive."
+        }
+    ],
+    "Returns": "0 if s2 is not a sub-string of s1 starting from the start position; otherwise, the location of character where s2 first matches the characters in s1 from the start position. s2 s1 s2 s1",
+    "Exceptions": "Wildcard characters are not treated as wildcards.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "InStr(\"What\", \"At\")",
+            "description": "[Returns 3]"
+        },
+        {
+            "code": "InStr(\"What What What\", \"What\")",
+            "description": "[Returns 1]"
+        },
+        {
+            "code": "InStr(\"what\", \"At\", 1)",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "InStr(4, \"what\", \"At\")",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "InStr('att1', \"Error\")",
+            "description": "[Returns 1 if the value of att1 is \"Error\"]"
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "Name": "Cosh",
+    "Description": "Return the hyperbolic cosine of a number.",
+    "Syntax": "Cosh(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "The hyperbolic cosine of x x",
+    "Exceptions": "If x is not an integer or real number, returns an error x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Cosh(1)",
+            "description": "[Returns 1.5431]"
+        },
+        {
+            "code": "Cosh(-1)",
+            "description": "[Returns 1.5431]"
+        },
+        {
+            "code": "Cosh('att1')",
+            "description": "[Return the hyperbolic cosine of the value of 'att1' at trigger time]"
+        }
+    ]
+}

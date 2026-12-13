@@ -1,0 +1,24 @@
+{
+    "Name": "Left",
+    "Description": "Return a specified number of characters of a string from the left.",
+    "Syntax": "Left(s1, len)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "String"
+        },
+        {
+            "name": "len",
+            "description": "Integer"
+        }
+    ],
+    "Returns": "The first len characters of the string, starting from the left len",
+    "Exceptions": "If the arguments are not of the required types, returns an error",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Left(\"String_att\", 3)",
+            "description": "[Returns \"Str\"]"
+        }
+    ]
+}

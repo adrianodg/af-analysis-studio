@@ -1,0 +1,32 @@
+{
+    "Name": "Sgn",
+    "Description": "Return an indicator of the numerical sign of a number.",
+    "Syntax": "Sgn(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number"
+        }
+    ],
+    "Returns": "-1 if x < 0; 0 if x = 0; 1 if x > 0",
+    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sgn(1.1)",
+            "description": "[Returns 1]"
+        },
+        {
+            "code": "Sgn(0)",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "Sgn(-0.1)",
+            "description": "[Returns -1]"
+        },
+        {
+            "code": "Sgn('att1')",
+            "description": "[Returns 1 if the value of 'att1' is positive, 0 if it equals 0, and -1 if it is negative]"
+        }
+    ]
+}

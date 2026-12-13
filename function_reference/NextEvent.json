@@ -1,0 +1,24 @@
+{
+    "Name": "NextEvent",
+    "Description": "Find the timestamp of the next recorded value after a specified time.",
+    "Syntax": "NextEvent(attname, t1)",
+    "Arguments": [
+        {
+            "name": "attname",
+            "description": "The name of an attribute, enclosed in single quotation marks"
+        },
+        {
+            "name": "t1",
+            "description": "A time expression"
+        }
+    ],
+    "Returns": "The timestamp of the next recorded value after the specified time for the specified attribute",
+    "Exceptions": "If there is no recorded value after the specified time, then the function returns No Data No Data",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "NextEvent('att1', 't')",
+            "description": "[Find and return the timestamp of the next recorded value of 'att1' since the start of day (12am) today]"
+        }
+    ]
+}

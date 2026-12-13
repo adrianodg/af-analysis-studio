@@ -1,0 +1,20 @@
+{
+    "Name": "UCase",
+    "Description": "Convert a string to an uppercase string.",
+    "Syntax": "UCase(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "String in double quotes"
+        }
+    ],
+    "Returns": "s1 in uppercase s1",
+    "Exceptions": "If the argument is not a string, returns an error value.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "UCase(\"String\")",
+            "description": "[Returns \"STRING\"]"
+        }
+    ]
+}

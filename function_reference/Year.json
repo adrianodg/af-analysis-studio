@@ -1,0 +1,24 @@
+{
+    "Name": "Year",
+    "Description": "Extract the year from a time expression.",
+    "Syntax": "Year(t1)",
+    "Arguments": [
+        {
+            "name": "t1",
+            "description": "A time expression, enclosed in single quotes"
+        }
+    ],
+    "Returns": "The year of time, in the range 1970-present",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Year('*')",
+            "description": "[Return what year it is now]"
+        },
+        {
+            "code": "Year(FindGT('att1', '1/1/1970', '*', 50))",
+            "description": "[Return what year it was when the value of 'att1' was first greater than 50 since 1/1/1970]"
+        }
+    ]
+}

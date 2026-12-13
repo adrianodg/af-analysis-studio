@@ -1,0 +1,24 @@
+{
+    "Name": "StateNo",
+    "Description": "Translate a digital state into its corresponding enumeration value.",
+    "Syntax": "StateNo(digstate)",
+    "Arguments": [
+        {
+            "name": "digstate",
+            "description": "An enumeration value"
+        }
+    ],
+    "Returns": "The offset into the Digital State Set corresponding to digstate digstate",
+    "Exceptions": "If a point is passed as digstate that is not a digital point, returns an error value digstate",
+    "Notes": "A digital state may appear more than once in the digital state table. In this case, the value that StateNo returns may vary. If digstate is the value of a digital point, StateNo returns a code number appropriate for that point. StateNo digstate StateNo",
+    "Example": [
+        {
+            "code": "StateNo(DigState(\"No Data\"))",
+            "description": "[Returns 248]"
+        },
+        {
+            "code": "StateNo(TagVal('enum_att1', '*-1h'))",
+            "description": "[Return the digital state number corresponding to the value of 'enum_att1' an hour ago]"
+        }
+    ]
+}

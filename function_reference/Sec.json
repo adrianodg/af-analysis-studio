@@ -1,0 +1,28 @@
+{
+    "Name": "Sec",
+    "Description": "Return the trigonometric secant of a number.",
+    "Syntax": "Sec(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number, which represents an angle in radians"
+        }
+    ],
+    "Returns": "The secant of x x",
+    "Exceptions": "If x is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sec(1)",
+            "description": "[Returns 1.8508]"
+        },
+        {
+            "code": "Sec(1.1)",
+            "description": "[Returns 2.2046]"
+        },
+        {
+            "code": "Sec('att1')",
+            "description": "[Return the trigonometric secant of the value of 'att1' at time of evaluation]"
+        }
+    ]
+}

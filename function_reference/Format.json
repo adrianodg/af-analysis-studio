@@ -1,0 +1,32 @@
+{
+    "Name": "Format",
+    "Description": "Convert a number to string according to a format expression.",
+    "Syntax": "Format(x, format [,culture])",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "An integer or a real number"
+        },
+        {
+            "name": "format",
+            "description": "Format-control string, similar to that used by the C language function Sprintf"
+        },
+        {
+            "name": "culture",
+            "description": "Optional. Culture name string, enclosed in double quotation marks. Example values include \"de-DE\", \"ja-jp\", \"pt-br\", \"zh-cn\". Use \"\" to specify the culture-invariant setting (the default setting)."
+        }
+    ],
+    "Returns": "A formatted string",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Format(1234.567, \"%10.2f\", \"de-DE\")",
+            "description": "[Returns \"1234,57\", a formatted string]"
+        },
+        {
+            "code": "Format(45, \"%3.3d\")",
+            "description": "[Returns \"045\"]"
+        }
+    ]
+}

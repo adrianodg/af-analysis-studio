@@ -1,0 +1,20 @@
+{
+    "Name": "LCase",
+    "Description": "Convert a string to a lowercase string.",
+    "Syntax": "LCase(s1)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "string"
+        }
+    ],
+    "Returns": "A string that has been converted to lowercase",
+    "Exceptions": "If the argument is not a string, returns an error value",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "LCase(\"String\")",
+            "description": "[Returns \"string\"]"
+        }
+    ]
+}

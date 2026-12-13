@@ -1,0 +1,28 @@
+{
+    "Name": "Right",
+    "Description": "Return a specified number of characters of a string from the right.",
+    "Syntax": "Right(s1, len)",
+    "Arguments": [
+        {
+            "name": "s1",
+            "description": "string"
+        },
+        {
+            "name": "len",
+            "description": "integer"
+        }
+    ],
+    "Returns": "len characters of the string from the right len",
+    "Exceptions": "If the arguments are not of the required types, an error value is returned.",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Right(\"String\", 3)",
+            "description": "[Returns \"ing\"]"
+        },
+        {
+            "code": "Right(\"String\", 20)",
+            "description": "[Returns \"String\"]"
+        }
+    ]
+}

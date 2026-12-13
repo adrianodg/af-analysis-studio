@@ -1,0 +1,36 @@
+{
+    "Name": "IN",
+    "Description": "Return True if a value is included in a set or a range of inclusive values.",
+    "Syntax": "x In (y1 [, ... yn])",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "numeric value or string"
+        },
+        {
+            "name": "y1",
+            "description": "[, ... yn] a set of numeric or string values"
+        },
+        {
+            "name": "y1",
+            "description": "... yn a range of numeric values"
+        }
+    ],
+    "Returns": "True when x is included in a set or a range of values True x",
+    "Exceptions": "None",
+    "Notes": "If y 1 is a decimal number that defines a range (as in the second syntax), use 2 dots instead of 3 between y 1 and y n . 1 1 n",
+    "Example": [
+        {
+            "code": "1 In (9, 10)",
+            "description": "[Returns False since 1 is not included in a set of 9 and 10]"
+        },
+        {
+            "code": "2 In (1...10)",
+            "description": "[Returns True since 2 is included in a range of 1 to 10]"
+        },
+        {
+            "code": "2 In (1.5..10)",
+            "description": "[Returns True since 2 is included in a range of 1.5 to 10]"
+        }
+    ]
+}

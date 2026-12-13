@@ -1,0 +1,28 @@
+{
+    "Name": "Sqr",
+    "Description": "Return the square root of a number.",
+    "Syntax": "Sqr(x)",
+    "Arguments": [
+        {
+            "name": "x",
+            "description": "Must be an integer or real number equal to or greater than zero"
+        }
+    ],
+    "Returns": "The square root of x x",
+    "Exceptions": "If x is negative, or is not a number, returns an error value x",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Sqr(2)",
+            "description": "[Returns 1.4142]"
+        },
+        {
+            "code": "Sqr(2.1)",
+            "description": "[Returns 1.4491]"
+        },
+        {
+            "code": "Sqr('att1')",
+            "description": "[Return square root of the value of 'att1' at trigger time]"
+        }
+    ]
+}

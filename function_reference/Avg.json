@@ -1,0 +1,76 @@
+{
+    "Name": "Avg",
+    "Description": "Return the time-weighted or event-weighted average from a set of one or more values.",
+    "Syntax": "Avg(x1 [, ... xn])",
+    "Arguments": [
+        {
+            "name": "x1,",
+            "description": "... xn Arguments or a single array of same value type (integers and real numbers, time expressions, or time intervals)"
+        },
+        {
+            "name": "calculationBasis",
+            "description": "Optional. The type of calculation to be performed enclosed in double quotes. Choose between \"EventWeighted\" or \"TimeWeighted.\" If omitted, the default is event-weighted. If you select \"TimeWeighted,\" the earliest timestamp of the value marks the start time and the latest timestamp the end of a time range"
+        }
+    ],
+    "Returns": "The average of one or more values. The result is of the same data type as arguments",
+    "Exceptions": "Arguments whose run-time values are character strings or digital states are not included in the average. If all values are character strings or digital states, Avg returns an error value. Returns an error if the array does not consist of same value type Avg",
+    "Notes": "Unit of Measure (UOM) of the arguments is carried over to the result when at least one argument has a defined UOM while others don't. The returned value lacks a UOM if arguments have different UOMs Unit of Measure (UOM) of the arguments is carried over to the result when at least one argument has a defined UOM while others don't. The returned value lacks a UOM if arguments have different UOMs Unit of Measure (UOM) of the arguments is carried over to the result when at least one argument has a defined UOM while others don't. The returned value lacks a UOM if arguments have different UOMs",
+    "Example": [
+        {
+            "code": "Avg(14, 'att1', 14.5, TagVal('att2', '14-Dec-16'))",
+            "description": "[Find the average of these values: 14, the current value of 'att1', 14.5, and the value for 'att2' at the start of day (12:00am) on Dec 14, 2016]"
+        },
+        {
+            "code": "Avg('*', 'y+8h', 'Saturday')",
+            "description": "[Find the average of these time stamps: now, 8:00am yesterday, and start of day (12:00am) last Saturday]"
+        },
+        {
+            "code": "Avg('*'-'*-1h', 't+4h'-'y+8h', 'y+2h'-'20')",
+            "description": "[Find the average of these time periods: from 1 hour ago to now, from 8:00am yesterday to 4:00am today, and 2:00am yesterday to the start of day (12:00am) on the 20th of this month]"
+        },
+        {
+            "code": "Avg(Variable1)",
+            "description": "[Find the average of values in an array named Variable1]",
+            "table": [
+                {
+                    "Name": "Variable1",
+                    "Expression": "RecordedValues('att1', '*-10m', '*')",
+                    "Value at Evaluation": "[1, 3, 5, 7, 9]"
+                },
+                {
+                    "Name": "Variable 2",
+                    "Expression": "Avg(Variable1)",
+                    "Value at Evaluation": "5"
+                }
+            ]
+        },
+        {
+            "code": "RecordedValues('att1', '*-10m', '*')",
+            "description": "[Find the average of values in an array named Variable1]",
+            "table": [
+                {
+                    "Name": "Variable1",
+                    "Expression": "RecordedValues('att1', '*-10m', '*')",
+                    "Value at Evaluation": "[1, 3, 5, 7, 9]"
+                },
+                {
+                    "Name": "Variable 2",
+                    "Expression": "Avg(Variable1)",
+                    "Value at Evaluation": "5"
+                }
+            ]
+        },
+        {
+            "code": "Avg(Data)",
+            "description": "[Return the event-weighted average of values for an array named Data ]"
+        },
+        {
+            "code": "Avg(Data, \"EventWeighted\")",
+            "description": "[Return the event-weighted average of values for an array named Data ]"
+        },
+        {
+            "code": "Avg(Data, \"TimeWeighted\")",
+            "description": "[Return the time-weighted average of values for an array named Data using the earliest timestamp of the value as the start time and the latest timestamp as the end time]"
+        }
+    ]
+}

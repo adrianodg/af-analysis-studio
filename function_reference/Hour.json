@@ -1,0 +1,28 @@
+{
+    "Name": "Hour",
+    "Description": "Extract the hour from a time expression.",
+    "Syntax": "Hour(t1)",
+    "Arguments": [
+        {
+            "name": "t1",
+            "description": "A time expression, enclosed in single quotes"
+        }
+    ],
+    "Returns": "The hour of time, in the range 0-23",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Hour('*')",
+            "description": "[Return the hour portion of current time]"
+        },
+        {
+            "code": "Hour('Saturday')",
+            "description": "[Returns 0]"
+        },
+        {
+            "code": "Hour(FindEq('att1', '-1d', '*', 50))",
+            "description": "[Return the hour of the time when the value of 'att1' was first equal to 50 in the past 24 hours]"
+        }
+    ]
+}

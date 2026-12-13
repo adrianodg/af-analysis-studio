@@ -1,0 +1,24 @@
+{
+    "Name": "Second",
+    "Description": "Extract the second from a time expression.",
+    "Syntax": "Second(t1)",
+    "Arguments": [
+        {
+            "name": "t1",
+            "description": "A time expression enclosed in single quotes."
+        }
+    ],
+    "Returns": "The second of time, in the range 0-59",
+    "Exceptions": "None",
+    "Notes": "None",
+    "Example": [
+        {
+            "code": "Second('*')",
+            "description": "[Return the second from current time]"
+        },
+        {
+            "code": "Second(FindEq('att1', '-1m', '*', 2)",
+            "description": "[Return the second from a timestamp when the value of 'att1' was first equal to 2 in the past minute]"
+        }
+    ]
+}
