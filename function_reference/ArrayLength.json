@@ -14,7 +14,7 @@
     "Example": [
         {
             "code": "ArrayLength(Data)",
-            "description": "[Return the number of values in an array named Data ]"
+            "description": "[Return the number of values in an array named Data]"
         }
     ]
 }

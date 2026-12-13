@@ -17,12 +17,16 @@
         },
         {
             "name": "pctgood",
-            "description": "Optional. Time-weighted or event-weighted minimum time percentage in a specified time range for which the attribute had good values calculationBasis Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted"
+            "description": "Optional. Time-weighted or event-weighted minimum time percentage in a specified time range for which the attribute had good values"
+        },
+        {
+            "name": "calculationBasis",
+            "description": "Optional. A string indicating the type of calculation to be performed enclosed in double quotes. Choose between \"TimeWeighted\" or \"EventWeighted\". If omitted, the default is time-weighted"
         }
     ],
     "Returns": "The time-weighted or event-weighted average of attribute values during a specified time range",
-    "Exceptions": "If the point has no good values or the pctgood minimum is not reached for the given time range, returns an error value pctgood",
-    "Notes": "Bad values are excluded from TagAvg calculation. In order to configure an optional parameter, any previous optional parameter must be specified. For more information, see the AVEVA Knowledge Base article How Time-Weighted and Event-Weighted Totals and Averages Work . Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Bad values are excluded from TagAvg calculation. Bad values are excluded from TagAvg calculation. TagAvg In order to configure an optional parameter, any previous optional parameter must be specified. In order to configure an optional parameter, any previous optional parameter must be specified. For more information, see the AVEVA Knowledge Base article How Time-Weighted and Event-Weighted Totals and Averages Work . Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good For more information, see the AVEVA Knowledge Base article How Time-Weighted and Event-Weighted Totals and Averages Work . How Time-Weighted and Event-Weighted Totals and Averages Work How Time-Weighted and Event-Weighted Totals and Averages Work Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good Note: PctGood",
+    "Exceptions": "If the point has no good values or the pctgood minimum is not reached for the given time range, returns an error value",
+    "Notes": "Bad values are excluded from TagAvg calculation. In order to configure an optional parameter, any previous optional parameter must be specified. For more information, see the AVEVA Knowledge Base article How Time-Weighted and Event-Weighted Totals and Averages Work. Note: If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good",
     "Example": [
         {
             "code": "TagAvg('att1', 't', '+1h')",

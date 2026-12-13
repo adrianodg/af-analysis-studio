@@ -8,17 +8,17 @@
             "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
         }
     ],
-    "Returns": "The name of the PI point associated with attname attname",
+    "Returns": "The name of the PI point associated with attname",
     "Exceptions": "If the PI point does not exist, an error value is returned",
     "Notes": "None",
     "Example": [
         {
             "code": "TagName('sinusoid')",
-            "description": "[Returns SINUSOID ]"
+            "description": "[Returns SINUSOID]"
         },
         {
             "code": "TagName('cdt158')",
-            "description": "[Returns CDT158 ]"
+            "description": "[Returns CDT158]"
         }
     ]
 }

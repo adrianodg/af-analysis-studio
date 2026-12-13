@@ -14,7 +14,7 @@
     "Example": [
         {
             "code": "Poisson(15)",
-            "description": "Please log in to submit feedback."
+            "description": "[Return a random number from a Poisson distribution with a mean of 15]"
         }
     ]
 }

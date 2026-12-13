@@ -1,6 +1,6 @@
 {
     "Name": "ELSE",
-    "Description": "Operator that returns the second of two specified values when the conditional expression in IF-THEN-ELSE statement is True.",
+    "Description": "Operator that returns the second of two specified values when the conditional expression in IF-THEN-ELSE statement is False.",
     "Syntax": "IF (expression) THEN (x) ELSE (y)",
     "Arguments": [
         {
@@ -8,11 +8,11 @@
             "description": "Any expression that evaluates to true or false"
         },
         {
-            "name": "x,",
-            "description": "y An expression that evaluates to an output value"
+            "name": "x, y",
+            "description": "An expression that evaluates to an output value"
         }
     ],
-    "Returns": "x when the conditional expression is true and y when the expression is false x y",
+    "Returns": "x when the conditional expression is true and y when the expression is false",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

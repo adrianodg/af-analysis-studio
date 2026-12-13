@@ -9,7 +9,7 @@
     "Example": [
         {
             "code": "Pi()",
-            "description": "Please log in to submit feedback."
+            "description": "[Returns 3.1416]"
         }
     ]
 }

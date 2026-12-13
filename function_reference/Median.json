@@ -4,12 +4,12 @@
     "Syntax": "Median(x1 [, ... xn])",
     "Arguments": [
         {
-            "name": "x1",
-            "description": "[, ... xn] Arguments and single array of same value type (integers and real numbers, time expressions, or time intervals)"
+            "name": "x1 [, ... xn]",
+            "description": "Arguments or a single array of same value type (integers and real numbers, time expressions, or time intervals)"
         }
     ],
     "Returns": "The median value of the input argument(s). If there are even number of arguments, the average of the two middle values is returned. Returns an error if the array does not consist of same value type",
-    "Exceptions": "Arguments whose run-time values are digital states are ignored. The function must have one or more arguments that evaluate to non-digital states; otherwise, Median returns an error value. Also returns an error if the array does not consist of same value type Median",
+    "Exceptions": "Arguments whose run-time values are digital states are ignored. The function must have one or more arguments that evaluate to non-digital states; otherwise, Median returns an error value. Also returns an error if the array does not consist of same value type",
     "Notes": "Arguments must be of same value type. The data type of the first argument sets the tone for the rest Unit of Measure (UOM) of the arguments is carried over to the result when at least one argument has a defined UOM while others don't. The returned value lacks a UOM if arguments have different UOMs",
     "Example": []
 }

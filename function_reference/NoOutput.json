@@ -5,11 +5,11 @@
     "Arguments": [],
     "Returns": "None",
     "Exceptions": "None",
-    "Notes": "It is important to include the parentheses after this function (use NoOutput() instead of NoOutput as NoOutput is an invalid syntax). This function applies only to the current calculation. NoOutput() NoOutput NoOutput",
+    "Notes": "It is important to include the parentheses after this function (use NoOutput() instead of NoOutput as NoOutput is an invalid syntax). This function applies only to the current calculation.",
     "Example": [
         {
             "code": "If 'att1' < 100 or 'att1' > 200 then 'att1' else NoOutput()",
-            "description": "Please log in to submit feedback."
+            "description": "[Return the value of 'att1' when it is less than 100 or greater than 200; otherwise write no output]"
         }
     ]
 }

@@ -1,6 +1,6 @@
 {
     "Name": "Poly",
-    "Description": "Return the polynomial c 0 + c 1 x + c 2 x 2 + … +c n x n .",
+    "Description": "Return the polynomial c0 + c1·x + c2·x² + … + cn·xⁿ.",
     "Syntax": "Poly(x, c0 [, ... cn])",
     "Arguments": [
         {
@@ -8,12 +8,12 @@
             "description": "Variable. An integer or real number"
         },
         {
-            "name": "c0",
-            "description": "[, ... cn] Coefficients. There must be at least one coefficient. All must be numbers."
+            "name": "c0 [, ... cn]",
+            "description": "Coefficients. There must be at least one coefficient. All must be numbers."
         }
     ],
     "Returns": "The value of the polynomial",
-    "Exceptions": "If x or any coefficient is not an integer or real number, Poly returns an error value x Poly",
+    "Exceptions": "If x or any coefficient is not an integer or real number, Poly returns an error value",
     "Notes": "None",
     "Example": [
         {
@@ -22,7 +22,7 @@
         },
         {
             "code": "Poly('att1', 2, 3)",
-            "description": "Please log in to submit feedback."
+            "description": "[Return 2 + 3 times the value of 'att1']"
         }
     ]
 }

@@ -17,7 +17,7 @@
             "description": "[Return the current month]"
         },
         {
-            "code": "Month(FindEq('att1', '-10d', '*', 5')",
+            "code": "Month(FindEq('att1', '-10d', '*', 5))",
             "description": "[Return the month from a timestamp when the value of 'att1' was first equal to 5 in the past 10 days]"
         }
     ]

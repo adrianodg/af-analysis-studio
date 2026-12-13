@@ -9,7 +9,7 @@
         }
     ],
     "Returns": "The timestamp of the specified time-stamped value",
-    "Exceptions": "If the value of x is No Data , then Calc Failed is returned x No Data Calc Failed",
+    "Exceptions": "If the value of x is No Data, then Calc Failed is returned",
     "Notes": "None",
     "Example": [
         {

@@ -13,7 +13,7 @@
         }
     ],
     "Returns": "The timestamp of the next recorded value after the specified time for the specified attribute",
-    "Exceptions": "If there is no recorded value after the specified time, then the function returns No Data No Data",
+    "Exceptions": "If there is no recorded value after the specified time, then the function returns No Data",
     "Notes": "None",
     "Example": [
         {

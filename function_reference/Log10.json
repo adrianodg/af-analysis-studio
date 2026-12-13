@@ -8,7 +8,7 @@
             "description": "Must be an integer or real number greater than zero"
         }
     ],
-    "Returns": "The base 10 logarithm of x x",
+    "Returns": "The base 10 logarithm of x",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

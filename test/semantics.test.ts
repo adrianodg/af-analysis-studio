@@ -1,7 +1,10 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { parseExpressionText } from '../src/language/parser';
 import { classifySingleQuoted, parseAttributePath, timeLikeness } from '../src/semantics/references';
 import { validateFunctionDocumentation } from '../src/metadata/schema';
-import { REPRESENTATIVE, analyze, codes, registry } from './helpers';
+import { FUNCTION_REFERENCE_DIR, REPRESENTATIVE, analyze, codes, registry } from './helpers';
 
 describe('function registry', () => {
     it('loads every function document and keeps keywords out of the function registry', () => {
@@ -15,7 +18,7 @@ describe('function registry', () => {
             expect(registry.has(keyword)).toBe(false);
         }
 
-        expect(registry.operatorDocumentation('in')?.syntax).toBe('x In (y1 [, ... yn])');
+        expect(registry.operatorDocumentation('in')?.syntax).toBe('x In (y1 [, ... yn])\nx In (y1 ... yn)');
         expect(registry.operatorDocumentation('IF')).toBeDefined();
     });
 
@@ -25,11 +28,25 @@ describe('function registry', () => {
         expect(table?.columns).toEqual(['Name', 'Expression', 'Value at Evaluation']);
         expect(table?.rows).toEqual([
             ['Variable1', "RecordedValues('att1', '*-10m', '*')", '[1, 3, 5, 7, 9]'],
-            ['Variable 2', 'Max(Variable1)', '9']
+            ['Variable2', 'Max(Variable1)', '9']
         ]);
         // A row may leave a cell empty (TimeEq's second row has no output attribute).
         expect(registry.get('TimeEq')?.documentation?.examples.find((example) => example.table)?.table?.rows[1]?.[1]).toBe('');
         expect(registry.get('Abs')?.documentation?.examples.every((example) => example.table === undefined)).toBe(true);
+    });
+
+    // Hover shows examples as pi-analysis code, so each one must be a valid expression.
+    it('documents only examples that parse', () => {
+        const broken = readdirSync(FUNCTION_REFERENCE_DIR)
+            .filter((file) => file.toLowerCase().endsWith('.json'))
+            .flatMap((file) => {
+                const result = validateFunctionDocumentation(JSON.parse(readFileSync(join(FUNCTION_REFERENCE_DIR, file), 'utf8')));
+
+                return result.ok ? result.value.examples.map((example) => `${result.value.name}: ${example.code}`) : [];
+            })
+            .filter((entry) => parseExpressionText(entry.slice(entry.indexOf(': ') + 2)).diagnostics.length > 0);
+
+        expect(broken).toEqual([]);
     });
 
     it('tolerates malformed example tables', () => {

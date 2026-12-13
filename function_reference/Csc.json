@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number, which represents an angle in radians"
         }
     ],
-    "Returns": "The cosecant of x x",
-    "Exceptions": "If x is not a number, returns an error x",
+    "Returns": "The cosecant of x",
+    "Exceptions": "If x is not a number, returns an error",
     "Notes": "None",
     "Example": [
         {
@@ -18,7 +18,7 @@
         },
         {
             "code": "Csc(1.1)",
-            "description": "[Returns 0.7487]"
+            "description": "[Returns 1.1221]"
         },
         {
             "code": "Csc('att1')",

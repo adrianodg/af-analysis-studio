@@ -22,7 +22,7 @@
     ],
     "Returns": "The total time (in seconds), within a range, when an attribute value is equal to a given value",
     "Exceptions": "None",
-    "Notes": "Bad values are excluded from TimeEq calculation TimeEq",
+    "Notes": "Bad values are excluded from TimeEq calculation",
     "Example": [
         {
             "code": "TimeEq('att1', 't', '+1h', 80)",

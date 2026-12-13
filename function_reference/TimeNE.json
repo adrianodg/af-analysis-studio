@@ -22,7 +22,7 @@
     ],
     "Returns": "The total time (in seconds), within a range, when an attribute value is not equal to a specified value",
     "Exceptions": "None",
-    "Notes": "Bad values are excluded from TimeNE calculation TimeNE",
+    "Notes": "Bad values are excluded from TimeNE calculation",
     "Example": [
         {
             "code": "TimeNE('att1', 't', '+1h', 80)",
@@ -34,7 +34,7 @@
         },
         {
             "code": "TimeNE('enum_att1', '*-1d', '*', DigState(\"Normal\", 'enum_att1'))",
-            "description": "Please log in to submit feedback."
+            "description": "[Find the total time in the past 24 hours when the value of 'enum_att1' was not equal to \"Normal\". Return the result in seconds]"
         }
     ]
 }

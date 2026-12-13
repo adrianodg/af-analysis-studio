@@ -4,8 +4,8 @@
     "Syntax": "TagType(attname)",
     "Arguments": [
         {
-            "name": "The",
-            "description": "name of an attribute with a PI point data reference, enclosed in single quotes"
+            "name": "attname",
+            "description": "The name of an attribute with a PI point data reference, enclosed in single quotes"
         }
     ],
     "Returns": "Point type",
@@ -14,11 +14,11 @@
     "Example": [
         {
             "code": "TagType('sinusoid')",
-            "description": "[Returns Float32 ]"
+            "description": "[Returns Float32]"
         },
         {
             "code": "TagType('cdm158')",
-            "description": "[Returns Digital ]"
+            "description": "[Returns Digital]"
         }
     ]
 }

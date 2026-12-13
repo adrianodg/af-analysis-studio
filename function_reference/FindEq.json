@@ -20,17 +20,17 @@
             "description": "The value to search for; must be an integer or real number or digital state (character string)"
         }
     ],
-    "Returns": "The timestamp closest to starttime within the specified interval when the attribute was equal to the specified value starttime",
+    "Returns": "The timestamp closest to starttime within the specified interval when the attribute was equal to the specified value",
     "Exceptions": "If the attribute was never equal to the specified value, an error value is returned",
-    "Notes": "If needed, interpolation is done between attribute values to determine when the attribute was equal to the specified value Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp The interpolated value will be based on the values before and after the timestamp No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value If endtime is earlier than starttime , the time interval is searched backwards If needed, interpolation is done between attribute values to determine when the attribute was equal to the specified value If needed, interpolation is done between attribute values to determine when the attribute was equal to the specified value Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp Interpolation occurs when: the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp the underlying PI point has step attribute turned off the underlying PI point has step attribute turned off there is no recorded value with the specified timestamp there is no recorded value with the specified timestamp The interpolated value will be based on the values before and after the timestamp The interpolated value will be based on the values before and after the timestamp No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value If endtime is earlier than starttime , the time interval is searched backwards If endtime is earlier than starttime , the time interval is searched backwards endtime starttime",
+    "Notes": "If needed, interpolation is done between attribute values to determine when the attribute was equal to the specified value. Interpolation occurs when the underlying PI point has the step attribute turned off and there is no recorded value with the specified timestamp. The interpolated value will be based on the values before and after the timestamp. No value will be interpolated if the step attribute is turned on. In this case, the value of record will be that at the time of the event (if it exists) or the previously-recorded value. If endtime is earlier than starttime, the time interval is searched backwards",
     "Example": [
         {
             "code": "FindEq('att1', '-1h', '*', 40)",
-            "description": "[Return the timestamp of the first time since an hour ago ( starttime ) when ' att1' was equal to 40]"
+            "description": "[Return the timestamp of the first time since an hour ago (starttime) when 'att1' was equal to 40]"
         },
         {
             "code": "FindEq('enum_att1', '30-March-17', '*', \"On\")",
-            "description": "[Return the timestamp of the first time since the start of day (12am; starttime ) on March 30th, 2017 when enumeration value 'enum_att1' was equal to \"On\"]"
+            "description": "[Return the timestamp of the first time since the start of day (12am; starttime) on March 30th, 2017 when enumeration value 'enum_att1' was equal to \"On\"]"
         }
     ]
 }

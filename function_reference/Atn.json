@@ -1,6 +1,6 @@
 {
     "Name": "Atn",
-    "Description": "Return the inverse (or arc) tangent of an integer or real number. The inverse tangent of x is the angle in radians whose tangent is equal to x .",
+    "Description": "Return the inverse (or arc) tangent of an integer or real number. The inverse tangent of x is the angle in radians whose tangent is equal to x.",
     "Syntax": "Atn(x)",
     "Arguments": [
         {
@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number"
         }
     ],
-    "Returns": "The inverse tangent of x , in radians x",
-    "Exceptions": "Returns an error if x is not an integer or real number x",
+    "Returns": "The inverse tangent of x, in radians",
+    "Exceptions": "Returns an error if x is not an integer or real number",
     "Notes": "None",
     "Example": [
         {

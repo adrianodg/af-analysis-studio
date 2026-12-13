@@ -18,7 +18,7 @@
     "Example": [
         {
             "code": "Normalrnd(300, 2.5)",
-            "description": "Please log in to submit feedback."
+            "description": "[Return a random number from a normal distribution with a mean of 300 and a standard deviation of 2.5]"
         }
     ]
 }

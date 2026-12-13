@@ -16,8 +16,8 @@
             "description": "Optional: Boolean that indicates whether the search is case sensitive. If False (or omitted), the search is not case sensitive. If True, the search is case sensitive"
         }
     ],
-    "Returns": "True if the primary string ( s1 ) contains the substring ( s2 ) and False otherwise s1 s2",
-    "Exceptions": "If either of the first two arguments ( s1 or s2 ) is not a string, the function returns an error value s1 s2 If the optional third argument ( caseSensitive ) is not a Boolean, the function returns an error value caseSensitive",
+    "Returns": "True if the primary string (s1) contains the substring (s2) and False otherwise",
+    "Exceptions": "If either of the first two arguments (s1 or s2) is not a string, the function returns an error value. If the optional third argument (caseSensitive) is not a Boolean, the function returns an error value",
     "Notes": "None",
     "Example": [
         {

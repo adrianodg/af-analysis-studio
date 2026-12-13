@@ -4,8 +4,8 @@
     "Syntax": "Concat(s1, s2 [, ... sn])",
     "Arguments": [
         {
-            "name": "s1,",
-            "description": "... sn Must be character strings, or expressions yielding character strings."
+            "name": "s1, s2 [, ... sn]",
+            "description": "Must be character strings, or expressions yielding character strings."
         }
     ],
     "Returns": "The character strings, concatenated together. This function does not insert blanks between its arguments. To include a space in the concatenated string, add an argument consisting of a string that has a single space enclosed in double quotes.",

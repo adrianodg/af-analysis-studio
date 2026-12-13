@@ -9,7 +9,7 @@
         },
         {
             "name": "function($val)",
-            "description": "any supported PE statement, as a function of $val , that performs an operation. $val is a placeholder for each value in the array"
+            "description": "any supported PE statement, as a function of $val, that performs an operation. $val is a placeholder for each value in the array"
         }
     ],
     "Returns": "The transformed array of all the values",
@@ -18,7 +18,7 @@
     "Example": [
         {
             "code": "MapData(Data, (IF BadVal($val) THEN 0 ELSE $val))",
-            "description": "[From an array named Data , return a new array with bad values set to 0]"
+            "description": "[From an array named Data, return a new array with bad values set to 0]"
         }
     ]
 }

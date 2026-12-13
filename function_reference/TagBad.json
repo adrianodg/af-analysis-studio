@@ -8,13 +8,13 @@
             "description": "An attribute associated with a PI point"
         },
         {
-            "name": "time",
+            "name": "t1",
             "description": "Optional: A time expression. If omitted, current time ('*') is used."
         }
     ],
     "Returns": "False if the point's state at time is normal, True if it is abnormal.",
     "Exceptions": "None",
-    "Notes": "BadVal can test any value or expression; TagBad can only test a PI point. BadVal TagBad",
+    "Notes": "BadVal can test any value or expression; TagBad can only test a PI point.",
     "Example": [
         {
             "code": "TagBad('att1')",

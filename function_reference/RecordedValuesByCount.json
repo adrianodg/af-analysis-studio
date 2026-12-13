@@ -26,7 +26,7 @@
     ],
     "Returns": "An array of the specified number of values (if available)",
     "Exceptions": "If the attribute does not support the calls, the function returns an error with indication",
-    "Notes": "When no values are available but you specified \"Outside\" or \"Interpolated\" boundary types, a special value ( NoData ) is returned. When no values are available but you specified \"Outside\" or \"Interpolated\" boundary types, a special value ( NoData ) is returned. When no values are available but you specified \"Outside\" or \"Interpolated\" boundary types, a special value ( NoData ) is returned. NoData",
+    "Notes": "When no values are available but you specified \"Outside\" or \"Interpolated\" boundary types, a special value (NoData) is returned.",
     "Example": [
         {
             "code": "RecordedValuesByCount('att1', 't+2h', 5)",

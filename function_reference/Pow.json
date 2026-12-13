@@ -1,6 +1,6 @@
 {
     "Name": "Pow",
-    "Description": "Return x raised to the power y .",
+    "Description": "Return x raised to the power y.",
     "Syntax": "Pow(x, y)",
     "Arguments": [
         {
@@ -12,9 +12,9 @@
             "description": "numeric value"
         }
     ],
-    "Returns": "The value of x raised to the power y x y",
+    "Returns": "The value of x raised to the power y",
     "Exceptions": "None",
-    "Notes": "The Pow function only works in PI Asset Framework (PI AF) asset analytics expression functions. Use caret (^) operator for same effect in Data Archive performance equations Both Pow(2, 3) and 2^3 are acceptable in PI AF asset analytics expression functions The Pow function only works in PI Asset Framework (PI AF) asset analytics expression functions. Use caret (^) operator for same effect in Data Archive performance equations The Pow function only works in PI Asset Framework (PI AF) asset analytics expression functions. Use caret (^) operator for same effect in Data Archive performance equations Pow Both Pow(2, 3) and 2^3 are acceptable in PI AF asset analytics expression functions Both Pow(2, 3) and 2^3 are acceptable in PI AF asset analytics expression functions Pow(2, 3)",
+    "Notes": "The Pow function only works in PI Asset Framework (PI AF) asset analytics expression functions. Use caret (^) operator for same effect in Data Archive performance equations. Both Pow(2, 3) and 2^3 are acceptable in PI AF asset analytics expression functions",
     "Example": [
         {
             "code": "Pow(2, 3)",

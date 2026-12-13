@@ -9,7 +9,7 @@
         },
         {
             "name": "condition($val)",
-            "description": "any supported PE statement, as a function of $val , that returns a true or false. $val is a placeholder for each value in the array"
+            "description": "any supported PE statement, as a function of $val, that returns a true or false. $val is a placeholder for each value in the array"
         }
     ],
     "Returns": "The first value that satisfies the given condition",
@@ -17,8 +17,8 @@
     "Notes": "None",
     "Example": [
         {
-            "code": "FirstVal(Data, $val < 90)",
-            "description": "[From the array named Data , return the first value in the array that is less than 90]"
+            "code": "FirstValue(Data, $val < 90)",
+            "description": "[From the array named Data, return the first value in the array that is less than 90]"
         }
     ]
 }

@@ -1,6 +1,6 @@
 {
     "Name": "Floor",
-    "Description": "Return the nearest integer less than or equal to x .",
+    "Description": "Return the nearest integer less than or equal to x.",
     "Syntax": "Floor(x)",
     "Arguments": [
         {
@@ -8,8 +8,8 @@
             "description": "Integer or a real number, or an attribute whose value evaluates to a number at time of evaluation"
         }
     ],
-    "Returns": "The nearest integer less than or equal to x x",
-    "Exceptions": "Returns an error if x is a digital state, time expression, time interval or a string x",
+    "Returns": "The nearest integer less than or equal to x",
+    "Exceptions": "Returns an error if x is a digital state, time expression, time interval or a string",
     "Notes": "Unit of measure of the argument, if it exists, is carried over to the result",
     "Example": [
         {

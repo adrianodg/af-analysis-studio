@@ -111,7 +111,7 @@ describe('hover content', () => {
         expect(lines.slice(header + 1, header + 5)).toEqual([
             '| --- | --- | --- |',
             "| Variable1 | `RecordedValues('att1', '*-10m', '*')` | \\[1, 3, 5, 7, 9\\] |",
-            '| Variable 2 | `Max(Variable1)` | 9 |',
+            '| Variable2 | `Max(Variable1)` | 9 |',
             ''
         ]);
         expect(lines[header + 5]).toContain('Find the maximum of values in an array named Variable1');

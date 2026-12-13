@@ -21,8 +21,8 @@
         }
     ],
     "Returns": "Number of events for the attribute during a specified time range.",
-    "Exceptions": "Returns an error if the pctgood minimum is not reached for the given time interval. pctgood",
-    "Notes": "If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good. PctGood",
+    "Exceptions": "Returns an error if the pctgood minimum is not reached for the given time interval.",
+    "Notes": "If the attribute has very few good values during the time range, this function's result may not be trustworthy. Use the PctGood function to find out what percentage of the values is good.",
     "Example": [
         {
             "code": "EventCount('att1', 't', '+1h')",

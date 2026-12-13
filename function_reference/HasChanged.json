@@ -12,7 +12,7 @@
             "description": "The start of a time period ending at execution time; can be any relative time expression in single quotation marks (such as 't - 4h')"
         }
     ],
-    "Returns": "True if attname has any event in the specified time period; otherwise returns False attname",
+    "Returns": "True if attname has any event in the specified time period; otherwise returns False",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [

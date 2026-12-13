@@ -8,9 +8,9 @@
             "description": "A string or a number, or an attribute whose value evaluates to a number at time of evaluation"
         }
     ],
-    "Returns": "A number for a numeric string. If x is already a number, x is returned x x",
-    "Exceptions": "If x is not a number or a numeric string, returns Calc Failed x Calc Failed",
-    "Notes": "Unit of measure of the argument, if it exists, is carried over to the result. Float also takes timespan and boolean as argument. Note, however, that Float only converts timespan format to the number of seconds from 12:00am Jan 1, 1970. Float timespan boolean Float timespan",
+    "Returns": "A number for a numeric string. If x is already a number, x is returned",
+    "Exceptions": "If x is not a number or a numeric string, returns Calc Failed",
+    "Notes": "Unit of measure of the argument, if it exists, is carried over to the result. Float also takes timespan and boolean as argument. Note, however, that Float only converts timespan format to the number of seconds from 12:00am Jan 1, 1970.",
     "Example": [
         {
             "code": "Float(\"12.3\")",

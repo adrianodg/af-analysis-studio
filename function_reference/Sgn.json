@@ -9,7 +9,7 @@
         }
     ],
     "Returns": "-1 if x < 0; 0 if x = 0; 1 if x > 0",
-    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Exceptions": "If x is not an integer or real number, returns an error value",
     "Notes": "None",
     "Example": [
         {

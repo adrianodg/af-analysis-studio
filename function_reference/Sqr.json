@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number equal to or greater than zero"
         }
     ],
-    "Returns": "The square root of x x",
-    "Exceptions": "If x is negative, or is not a number, returns an error value x",
+    "Returns": "The square root of x",
+    "Exceptions": "If x is negative, or is not a number, returns an error value",
     "Notes": "None",
     "Example": [
         {

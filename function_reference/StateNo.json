@@ -8,9 +8,9 @@
             "description": "An enumeration value"
         }
     ],
-    "Returns": "The offset into the Digital State Set corresponding to digstate digstate",
-    "Exceptions": "If a point is passed as digstate that is not a digital point, returns an error value digstate",
-    "Notes": "A digital state may appear more than once in the digital state table. In this case, the value that StateNo returns may vary. If digstate is the value of a digital point, StateNo returns a code number appropriate for that point. StateNo digstate StateNo",
+    "Returns": "The offset into the Digital State Set corresponding to digstate",
+    "Exceptions": "If a point is passed as digstate that is not a digital point, returns an error value",
+    "Notes": "A digital state may appear more than once in the digital state table. In this case, the value that StateNo returns may vary. If digstate is the value of a digital point, StateNo returns a code number appropriate for that point.",
     "Example": [
         {
             "code": "StateNo(DigState(\"No Data\"))",

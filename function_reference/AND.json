@@ -1,20 +1,24 @@
 {
     "Name": "AND",
     "Description": "The logical conjunction of two expressions that returns True if both expressions are true and False otherwise.",
-    "Syntax": "None",
+    "Syntax": "expression1 AND expression2",
     "Arguments": [
         {
-            "name": "expression1,",
-            "description": "expression2 Any expression that evaluates to true or false"
+            "name": "expression1",
+            "description": "Any expression that evaluates to true or false"
+        },
+        {
+            "name": "expression2",
+            "description": "Any expression that evaluates to true or false"
         }
     ],
-    "Returns": "True if both expressions are true (non-zero) and False (zero) otherwise True False",
+    "Returns": "True if both expressions are true (non-zero) and False (zero) otherwise",
     "Exceptions": "None",
-    "Notes": "If the inputs are numeric, AND can do bitwise operations. AND",
+    "Notes": "If the inputs are numeric, AND can do bitwise operations.",
     "Example": [
         {
             "code": "('att1' > 50) AND ('att2' = \"good\")",
-            "description": "Please log in to submit feedback."
+            "description": "[Returns True if the value of 'att1' is greater than 50 and the value of 'att2' is \"good\"]"
         }
     ]
 }

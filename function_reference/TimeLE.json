@@ -22,6 +22,6 @@
     ],
     "Returns": "The total time (in seconds), within a range, when an attribute value is less than or equal to a given value",
     "Exceptions": "None",
-    "Notes": "TimeLE interpolates between archive events, if necessary, to find the times when the point crossed the given value TimeLE Bad values are excluded from TimeLE calculation TimeLE",
+    "Notes": "TimeLE interpolates between archive events, if necessary, to find the times when the point crossed the given value. Bad values are excluded from TimeLE calculation",
     "Example": []
 }

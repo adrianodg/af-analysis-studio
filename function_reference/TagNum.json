@@ -4,7 +4,7 @@
     "Syntax": "TagNum(s1)",
     "Arguments": [
         {
-            "name": "string",
+            "name": "s1",
             "description": "The name of an attribute with a PI point data reference, enclosed in double quotes"
         }
     ],

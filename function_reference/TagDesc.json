@@ -14,11 +14,11 @@
     "Example": [
         {
             "code": "TagDesc('sinusoid')",
-            "description": "[Returns 12 Hour Sine Wave ]"
+            "description": "[Returns 12 Hour Sine Wave]"
         },
         {
             "code": "TagDesc('cdt158')",
-            "description": "[Returns Atmospheric Tower OH Vapor ]"
+            "description": "[Returns Atmospheric Tower OH Vapor]"
         }
     ]
 }

@@ -8,21 +8,21 @@
             "description": "An attribute or (time) expression that resolves to a numeric value"
         }
     ],
-    "Returns": "The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation) The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation) The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation)",
+    "Returns": "The calculated difference, using the value of the attribute, numeric, or timestamp value of the expression parameter, according to this formula: (current value – previously evaluated value) / (current timestamp – timestamp from previous evaluation)",
     "Exceptions": "None",
     "Notes": "None",
     "Example": [
         {
-            "code": "Rate(‘att1’)",
-            "description": "Rate('sinusoid')"
+            "code": "Rate('att1')",
+            "description": "[Return the rate of change of 'att1' since the previous evaluation]"
         },
         {
             "code": "Rate('sinusoid')",
-            "description": "Rate(DaySec(‘*’) + 1)"
+            "description": "[Return the rate of change of 'sinusoid' since the previous evaluation]"
         },
         {
-            "code": "Rate(DaySec(‘*’) + 1)",
-            "description": "Please log in to submit feedback."
+            "code": "Rate(DaySec('*') + 1)",
+            "description": "[Return the rate of change of DaySec('*') + 1 since the previous evaluation]"
         }
     ]
 }

@@ -12,13 +12,13 @@
             "description": "Any expression that evaluates to true or false"
         }
     ],
-    "Returns": "True if either expression is true and False if both are false True False",
+    "Returns": "True if either expression is true and False if both are false",
     "Exceptions": "None",
-    "Notes": "If the inputs are numeric, OR can do bitwise operations. OR",
+    "Notes": "If the inputs are numeric, OR can do bitwise operations.",
     "Example": [
         {
             "code": "('att1' > 50) OR ('att2' = \"good\")",
-            "description": "Please log in to submit feedback."
+            "description": "[Returns True if the value of 'att1' is greater than 50 or the value of 'att2' is \"good\"]"
         }
     ]
 }

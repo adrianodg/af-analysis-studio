@@ -22,7 +22,7 @@
         },
         {
             "code": "IsSet('att1', \"s\")",
-            "description": "[Returns True if the value of 'att1' is substituted]]"
+            "description": "[Returns True if the value of 'att1' is substituted]"
         },
         {
             "code": "IsSet('att1', \"q\")",

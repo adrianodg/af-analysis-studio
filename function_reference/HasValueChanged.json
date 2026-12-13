@@ -8,9 +8,9 @@
             "description": "attribute or expression"
         }
     ],
-    "Returns": "True if the value of x has changed since last evaluated during the analysis; otherwise returns False. x If x is an expression that this function has not yet evaluated during the analysis, then the function returns False. x If x is an attribute that this function has not yet evaluated during the analysis, then the function finds the previous recorded value and compares the current value to that previous value. If there is no previous value, then the function returns False. x",
+    "Returns": "True if the value of x has changed since last evaluated during the analysis; otherwise returns False. If x is an expression that this function has not yet evaluated during the analysis, then the function returns False. If x is an attribute that this function has not yet evaluated during the analysis, then the function finds the previous recorded value and compares the current value to that previous value. If there is no previous value, then the function returns False.",
     "Exceptions": "None",
-    "Notes": "HasValueChanged is a \"stateful\" function. Previous evaluations are stored in memory and compared against the new value to see if there has been a change in state. If PI Analysis Service restarts during an analysis, memory is flushed and any previous evaluations are lost. HasValueChanged",
+    "Notes": "HasValueChanged is a \"stateful\" function. Previous evaluations are stored in memory and compared against the new value to see if there has been a change in state. If PI Analysis Service restarts during an analysis, memory is flushed and any previous evaluations are lost.",
     "Example": [
         {
             "code": "HasValueChanged('att1')",

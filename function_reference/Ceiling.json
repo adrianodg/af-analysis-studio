@@ -1,6 +1,6 @@
 {
     "Name": "Ceiling",
-    "Description": "Return the nearest integer greater than or equal to x .",
+    "Description": "Return the nearest integer greater than or equal to x.",
     "Syntax": "Ceiling(x)",
     "Arguments": [
         {
@@ -8,8 +8,8 @@
             "description": "integer or a real number, an attribute whose value evaluates to a number"
         }
     ],
-    "Returns": "The nearest integer greater than or equal to x x",
-    "Exceptions": "Returns an error if x is a digital state, time expression, time interval or a string x",
+    "Returns": "The nearest integer greater than or equal to x",
+    "Exceptions": "Returns an error if x is a digital state, time expression, time interval or a string",
     "Notes": "Unit of measure of the argument, if it exists, is carried over to the result",
     "Example": [
         {
@@ -22,7 +22,7 @@
         },
         {
             "code": "Ceiling(TagVal('att1', '12/30/16'))",
-            "description": "[Return the nearest integer to the value of 'att1' at the start of day (12:00am) on December 30, 2016]"
+            "description": "[Return the nearest integer greater than or equal to the value of 'att1' at the start of day (12:00am) on December 30, 2016]"
         }
     ]
 }

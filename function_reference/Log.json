@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number greater than zero"
         }
     ],
-    "Returns": "The natural logarithm of x x",
-    "Exceptions": "If x is zero or negative, or not a number, returns an error value x",
+    "Returns": "The natural logarithm of x",
+    "Exceptions": "If x is zero or negative, or not a number, returns an error value",
     "Notes": "None",
     "Example": [
         {

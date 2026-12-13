@@ -1,6 +1,6 @@
 {
     "Name": "Exp",
-    "Description": "Return the exponential of an integer or real number. This is the number e x , where e = 2.7182818...",
+    "Description": "Return the exponential of an integer or real number. This is the number eˣ, where e = 2.7182818...",
     "Syntax": "Exp(x)",
     "Arguments": [
         {
@@ -8,8 +8,8 @@
             "description": "Must be an integer or real number"
         }
     ],
-    "Returns": "The exponential of x x",
-    "Exceptions": "If x is not an integer or real number, returns an error value x",
+    "Returns": "The exponential of x",
+    "Exceptions": "If x is not an integer or real number, returns an error value",
     "Notes": "None",
     "Example": [
         {
