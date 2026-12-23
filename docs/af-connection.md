@@ -170,6 +170,10 @@ have not trusted (Restricted Mode), every PI AF command is disabled.
      sent. If the server holds something else, a dialog offers **Restore
      Server Version**, which writes back the exact values read before the
      publish.
+   - If the helper stops or times out during a publish, each template is read
+     back in the same way. It is reported as published, as failed when the
+     server still has the previous version, or as not verified when the
+     server cannot be read.
    - A folder extracted from one PI System is never published to another.
 
 ## AF data in the editor

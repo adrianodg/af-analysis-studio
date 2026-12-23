@@ -357,7 +357,7 @@ async function publish(context: PublishContext, scope: 'file' | 'changed'): Prom
         count('published') > 0 ? `${count('published')} published and verified` : '',
         count('dryRun') > 0 ? `${count('dryRun')} validated, nothing written` : '',
         count('failed') > 0 ? `${count('failed')} failed` : '',
-        wrong.length > 0 ? `${wrong.length} written but NOT verified` : ''
+        wrong.length > 0 ? `${wrong.length} NOT verified` : ''
     ]
         .filter((part) => part !== '')
         .join(', ');
