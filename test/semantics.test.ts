@@ -255,6 +255,20 @@ describe('semantic diagnostics', () => {
         expect(codes(analyze(`x := TimeGT('a', '*-1h', '*');`))).toEqual(['argument-count']);
     });
 
+    it('accepts both forms of LinRegr and gives their arguments the right roles', () => {
+        const form = (call: string) => {
+            const analysis = analyze(`x := ${call};`);
+
+            return { codes: codes(analysis), attributes: analysis.symbols.attributeReferences.map((a) => a.value), times: analysis.symbols.timeValues.map((t) => t.value) };
+        };
+
+        expect(form("LinRegr('att1', 't', '+1h')")).toEqual({ codes: [], attributes: ['att1'], times: ['t', '+1h'] });
+        expect(form("LinRegr('att1', 't', '+1h', 80)")).toEqual({ codes: [], attributes: ['att1'], times: ['t', '+1h'] });
+        expect(form("LinRegr('att1', 'att2', 1, 't', '+1h')")).toEqual({ codes: [], attributes: ['att1', 'att2'], times: ['t', '+1h'] });
+        expect(form("LinRegr('att1', 'att2', 0, 't', '+1h', 80)")).toEqual({ codes: [], attributes: ['att1', 'att2'], times: ['t', '+1h'] });
+        expect(form("LinRegr('att1', 't')").codes).toContain('argument-count');
+    });
+
     it('classifies single-quoted values in double-quoted state comparisons', () => {
         const analysis = analyze(`x := IF 'Valve|State' = "Open" THEN TimeEq('Valve|State', '*-1h', '*', "Open") ELSE 0;`);
 

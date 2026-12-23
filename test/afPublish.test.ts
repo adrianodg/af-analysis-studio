@@ -219,6 +219,47 @@ describe('publish', () => {
         expect(stillMangled).toMatchObject([{ status: 'mismatch' }]);
     });
 
+    const RATIO = "Ratio := 2 * 'Burner1|CombAirFlowSP-PV' / 'Burner1|GasFlowSP';";
+    const ratioFile = (): LocalAnalysisFile => file(`// TimeRule: Natural\n${RATIO}`, { path: 'Plant/FurnaceTemplate/Ratio.piafexp', analysisTemplate: 'Ratio: Air/Gas' });
+
+    it('reads the server back when the helper crashes, and tells written templates from unwritten ones', async () => {
+        const connection = await connect({ ...createModel(), crashPublish: ['Ratio: Air/Gas'] });
+        const before = await serverDaily(connection);
+        const outcomes = await executePublish(connection, await planPublish(connection, [file(EDITED), ratioFile()]), false);
+
+        expect(outcomes).toMatchObject([{ status: 'published', before, verifiedHash: fieldsHash(fieldsOfDocument(EDITED)) }, { status: 'failed' }]);
+        expect(outcomes[0]?.message).toContain('the helper did not confirm it');
+        expect(outcomes[1]?.message).toContain('nothing was written');
+        expect(fieldsOfRaw(await serverDaily(connection))).toEqual(fieldsOfDocument(EDITED));
+        expect(Object.keys(recordPublished(emptyManifest('AFSERVER'), 'AFSERVER', outcomes).files)).toEqual([DAILY]);
+    });
+
+    it('offers the previous version when the helper crashes after the server stored something else', async () => {
+        const connection = await connect({ ...createModel(), manglePublish: ['DailyKPIs'], crashPublish: ['Ratio: Air/Gas'] });
+        const before = await serverDaily(connection);
+        const outcomes = await executePublish(connection, await planPublish(connection, [file(EDITED), ratioFile()]), false);
+
+        expect(outcomes).toMatchObject([{ status: 'mismatch', before }, { status: 'failed' }]);
+    });
+
+    it('does not claim a failure when the helper gives no answer and the server cannot be read', async () => {
+        const connection = await connect();
+        const plan = await planPublish(connection, [file(EDITED)]);
+        const before = await serverDaily(connection);
+
+        connection.publishAnalysisTemplates = () => {
+            connection.dispose();
+
+            return Promise.reject(new Error('The AF helper stopped.'));
+        };
+
+        const outcomes = await executePublish(connection, plan, false);
+
+        expect(outcomes).toMatchObject([{ status: 'unverified', before }]);
+        expect(outcomes[0]?.message).toContain('may or may not have been written');
+        expect(recordPublished(emptyManifest('AFSERVER'), 'AFSERVER', outcomes).files).toEqual({});
+    });
+
     it('restores the stored values, GUIDs included, when the server accepts them', async () => {
         const connection = await connect();
         const before = await serverDaily(connection);
