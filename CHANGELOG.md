@@ -6,6 +6,11 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- New extension icon: the letters AF as a folded ribbon, crossed by a trend
+  line.
+
 ### Fixed
 
 - Function help: removed text the documentation import left in 130 function
