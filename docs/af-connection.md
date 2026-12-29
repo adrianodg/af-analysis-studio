@@ -155,6 +155,9 @@ have not trusted (Restricted Mode), every PI AF command is disabled.
    time, time rule, time rule configuration), so a difference in line endings
    alone is never a change.
 5. **Compare with Server** shows exactly what a publish would change.
+
+   ![The server version on the left and a local edit on the right](images/compare.png)
+
 6. **Publish.** In order:
    - Unsaved edits are saved. What is published is what is on disk.
    - A file with error diagnostics is refused.
@@ -171,6 +174,8 @@ have not trusted (Restricted Mode), every PI AF command is disabled.
      Server Version**, which writes back the exact values read before the
      publish.
    - A folder extracted from one PI System is never published to another.
+
+   ![The dialog that confirms a publish, with a dry run option](images/publish.png)
 
 ## AF data in the editor
 
