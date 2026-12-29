@@ -9,7 +9,7 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 ### Changed
 
 - New extension icon: the letters AF as a folded ribbon, crossed by a trend
-  line.
+  line. The **PI AF** icon in the activity bar matches it.
 
 ### Fixed
 
