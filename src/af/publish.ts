@@ -53,7 +53,7 @@ export type PublishOutcomeStatus =
     | 'failed'
     /** Checked in, but the server now holds something else than was sent. */
     | 'mismatch'
-    /** Checked in, but the result could not be read back. */
+    /** Sent, but the server could not be read back, so it may or may not have been written. */
     | 'unverified';
 
 export interface PublishOutcome {
@@ -272,7 +272,9 @@ export async function executePublish(connection: AfConnection, items: readonly P
     }
 
     for (const group of databases.values()) {
-        let results: PublishItemResult[];
+        let results: PublishItemResult[] = [];
+        /** Why the helper gave no answer. The templates may have been checked in all the same. */
+        let lostAnswer: string | undefined;
 
         try {
             results = await connection.publishAnalysisTemplates(
@@ -281,14 +283,19 @@ export async function executePublish(connection: AfConnection, items: readonly P
                 dryRun
             );
         } catch (error: unknown) {
-            for (const item of group.items) {
-                outcomes.set(item, { target: item.target, status: 'failed', message: describeError(error) });
+            if (dryRun) {
+                for (const item of group.items) {
+                    outcomes.set(item, { target: item.target, status: 'failed', message: describeError(error) });
+                }
+
+                continue;
             }
 
-            continue;
+            lostAnswer = describeError(error);
         }
 
-        const written = group.items.filter((item) => {
+        // Without an answer, only the server can tell what was written: read every template back.
+        const written = lostAnswer !== undefined ? group.items : group.items.filter((item) => {
             const result = results.find((candidate) => key(candidate.elementTemplate, candidate.name) === key(item.target.elementTemplate, item.target.analysisTemplate));
             const before = item.server;
 
@@ -313,9 +320,22 @@ export async function executePublish(connection: AfConnection, items: readonly P
             const before = item.server;
             const stored = findTemplate(after.get(key(item.target.database, item.target.elementTemplate))?.templates, item.target.analysisTemplate);
             const base = { target: item.target, ...(before ? { before } : {}) };
+            const sent = lostAnswer === undefined ? 'Checked in' : `The helper did not confirm the publish (${lostAnswer})`;
 
             if (!stored) {
-                outcomes.set(item, { ...base, status: 'unverified', message: 'Checked in, but the template could not be read back to verify it.' });
+                outcomes.set(item, {
+                    ...base,
+                    status: 'unverified',
+                    message:
+                        lostAnswer === undefined
+                            ? 'Checked in, but the template could not be read back to verify it.'
+                            : `${sent}, and the template could not be read back. It may or may not have been written.`
+                });
+                continue;
+            }
+
+            if (lostAnswer !== undefined && before && sameRaw(before, stored)) {
+                outcomes.set(item, { target: item.target, status: 'failed', message: `${lostAnswer} The server still has the previous version; nothing was written.` });
                 continue;
             }
 
@@ -324,7 +344,7 @@ export async function executePublish(connection: AfConnection, items: readonly P
             try {
                 differing = changedFields(item.fields, fieldsOfDocument(renderAnalysisDocument(stored)));
             } catch (error: unknown) {
-                outcomes.set(item, { ...base, status: 'mismatch', message: `Checked in, but the server version cannot be read back: ${describeError(error)}` });
+                outcomes.set(item, { ...base, status: 'mismatch', message: `${sent}, but the server version cannot be read back: ${describeError(error)}` });
                 continue;
             }
 
@@ -332,12 +352,21 @@ export async function executePublish(connection: AfConnection, items: readonly P
                 outcomes.set(item, {
                     ...base,
                     status: 'mismatch',
-                    message: `Checked in, but the server stored a different ${describeFields(differing)} than was sent.`
+                    message: `${sent}, but the server stored a different ${describeFields(differing)} than was sent.`
                 });
                 continue;
             }
 
-            outcomes.set(item, { ...base, status: 'published', message: 'Published and verified.', verifiedHash: fieldsHash(item.fields), id: stored.id });
+            outcomes.set(item, {
+                ...base,
+                status: 'published',
+                message:
+                    lostAnswer === undefined
+                        ? 'Published and verified.'
+                        : `Published and verified by reading the server, because the helper did not confirm it (${lostAnswer}).`,
+                verifiedHash: fieldsHash(item.fields),
+                id: stored.id
+            });
         }
     }
 

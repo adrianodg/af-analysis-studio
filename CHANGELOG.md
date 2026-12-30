@@ -8,6 +8,11 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 
 ### Fixed
 
+- Publish no longer reports a failure without checking when the PI AF helper
+  stops or times out. The server is read back, so a template that was written
+  is reported as published, and one that differs can be restored.
+- `LinRegr(y, starttime, endtime [, pctgood])` no longer gets a warning about
+  too few arguments, and its times are no longer taken for attributes.
 - Function help: removed text the documentation import left in 130 function
   reference files: notes repeated two or three times, stray words at the end
   of sentences, argument names split in two, and "Please log in to submit

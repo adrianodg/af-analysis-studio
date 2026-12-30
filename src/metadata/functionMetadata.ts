@@ -47,6 +47,13 @@ export interface FunctionSemantics {
     readonly access: AccessKind;
     readonly minArguments?: number;
     readonly maxArguments?: number;
+    /** A second documented signature with fewer arguments, whose arguments have other roles. */
+    readonly shortForm?: {
+        readonly roles: readonly ArgumentRole[];
+        /** Argument counts that select this form. */
+        readonly minArguments: number;
+        readonly maxArguments: number;
+    };
 }
 
 /** Access kinds that read archived history rather than the current value. */
@@ -78,7 +85,12 @@ const TABLE: readonly FunctionSemantics[] = [
     ),
     define('NumOfChanges', RANGE_SUMMARY, 'summary', { minArguments: 3, maxArguments: 3 }),
     define('Cov', ['attribute', 'attribute', 'value', 'time', 'time', 'value'], 'summary', { restRole: 'value', minArguments: 6 }),
-    define('LinRegr', ['attribute', 'attribute', 'value', 'time', 'time'], 'summary', { restRole: 'value', minArguments: 5 }),
+    // LinRegr(x, y, mode, starttime, endtime [, pctgood]) or LinRegr(y, starttime, endtime [, pctgood]).
+    define('LinRegr', ['attribute', 'attribute', 'value', 'time', 'time'], 'summary', {
+        restRole: 'value',
+        minArguments: 3,
+        shortForm: { roles: ['attribute', 'time', 'time', 'value'], minArguments: 3, maxArguments: 4 }
+    }),
 
     // Archived values.
     define('RecordedValues', RANGE_SUMMARY, 'recordedValues', { restRole: 'value', minArguments: 3 }),
@@ -166,8 +178,20 @@ export function rolesFromSyntax(syntax: string): ArgumentRole[] {
         });
 }
 
-export function roleForArgument(semantics: FunctionSemantics | undefined, fallbackRoles: readonly ArgumentRole[], index: number): ArgumentRole {
+/** `argumentCount` picks between signatures; leave it out while the call is still being typed. */
+export function roleForArgument(
+    semantics: FunctionSemantics | undefined,
+    fallbackRoles: readonly ArgumentRole[],
+    index: number,
+    argumentCount?: number
+): ArgumentRole {
     if (semantics) {
+        const { shortForm } = semantics;
+
+        if (shortForm && argumentCount !== undefined && argumentCount >= shortForm.minArguments && argumentCount <= shortForm.maxArguments) {
+            return shortForm.roles[index] ?? 'value';
+        }
+
         return semantics.roles[index] ?? semantics.restRole ?? 'value';
     }
 

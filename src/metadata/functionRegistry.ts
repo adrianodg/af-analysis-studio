@@ -73,10 +73,10 @@ export class FunctionRegistry {
         return this.operatorDocs.get(name.toLowerCase());
     }
 
-    public roleOf(name: string, argumentIndex: number): ArgumentRole {
+    public roleOf(name: string, argumentIndex: number, argumentCount?: number): ArgumentRole {
         const info = this.get(name);
 
-        return roleForArgument(info?.semantics ?? lookupFunctionSemantics(name), info?.fallbackRoles ?? [], argumentIndex);
+        return roleForArgument(info?.semantics ?? lookupFunctionSemantics(name), info?.fallbackRoles ?? [], argumentIndex, argumentCount);
     }
 
     public accessOf(name: string): AccessKind {

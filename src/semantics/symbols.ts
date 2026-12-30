@@ -313,7 +313,7 @@ class ReferenceCollector {
         const access = this.registry.accessOf(call.name);
 
         call.arguments.forEach((argument, argumentIndex) => {
-            const role = this.registry.roleOf(call.name, argumentIndex);
+            const role = this.registry.roleOf(call.name, argumentIndex, call.arguments.length);
 
             this.visit(argument, {
                 statement: context.statement,

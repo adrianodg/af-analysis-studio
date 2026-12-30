@@ -145,7 +145,7 @@ element template. Each step lists what to expect. If a step fails, the
 
 - [ ] Publishing a file whose server version changed in the meantime marks it
       **CONFLICT** in the dialog.
-- [ ] If a publish ever reports "written but NOT verified", choose **Restore
+- [ ] If a publish ever reports "NOT verified", choose **Restore
       Server Version** and confirm in PI System Explorer that the template is
       back to its earlier values.
 - [ ] To undo the test publish, restore the earlier expression in the file (or

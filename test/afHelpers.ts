@@ -54,6 +54,8 @@ export interface FakeModel {
     failPublish?: string[];
     /** Analysis names the server stores differently from what it was sent. */
     manglePublish?: string[];
+    /** Analysis names on which the helper crashes during a publish, after writing the items before them. */
+    crashPublish?: string[];
     /** Method name -> result returned verbatim, to simulate a broken helper. */
     rawResults?: Record<string, unknown>;
 }

@@ -4,7 +4,7 @@
 //   node fakeBridge.mjs <model.json>
 //
 // Methods whose names start with "__" exist only to exercise failure handling.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 
 const model = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -203,6 +203,12 @@ const methods = {
             const result = (status, message) => ({ elementTemplate: item.elementTemplate, name: item.name, status, message });
             const template = (db.elementTemplates ?? []).find((candidate) => same(candidate.name, item.elementTemplate));
             const analysis = template?.analysisTemplates?.find((candidate) => same(candidate.name, item.name));
+
+            // `crashPublish` ends the helper on reaching this item. Items before it stay checked in, as on a real server.
+            if (!dryRun && (model.crashPublish ?? []).some((crashing) => same(crashing, item.name))) {
+                writeFileSync(process.argv[2], JSON.stringify(model));
+                process.exit(3);
+            }
 
             if (!analysis) {
                 return result('failed', `Analysis template '${item.name}' was not found on '${item.elementTemplate}'.`);
