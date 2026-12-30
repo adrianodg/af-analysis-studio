@@ -9,8 +9,8 @@ import {
     renderAnalysisDocument,
     sanitizeFileName
 } from '../src/af/exportFormat';
-import { describeSyncDown, readManifest, syncDown, trackedTargets } from '../src/af/extraction';
-import type { FileStore } from '../src/af/extraction';
+import { describeSyncDown, extractServer, planServerExtraction, readManifest, syncDown, trackedTargets } from '../src/af/extraction';
+import type { FileStore, ServerExtractionPlan } from '../src/af/extraction';
 import type { RawAnalysisTemplate } from '../src/af/protocol';
 import { changedFields, fieldsHash, fieldsOfDocument, fieldsOfRaw, sameFields } from '../src/af/publishPayload';
 import { MANIFEST_PATH, ManifestError, analysisFilePath, classifySync, emptyManifest, isSafeRelativePath, parseManifest, serializeManifest } from '../src/af/syncState';
@@ -386,5 +386,151 @@ describe('attribute path text', () => {
         const fields = fieldsOfDocument(`x := TagAvg(${absoluteAttributeReference('AFSERVER', 'Plant', 'Site\\Furnace1', 'Burner1|GasFlowSP')}, '*-1h', '*');`);
 
         expect(fields.configString).toBe("x := TagAvg('\\\\AFSERVER\\Plant\\Site\\Furnace1|Burner1|GasFlowSP', '*-1h', '*');");
+    });
+});
+
+describe('extract a whole server', () => {
+    const PACKAGING = 'Packaging/LineTemplate/DailyKPIs.piafexp';
+
+    /** `Plant` plus a second database with one analysis, and one with none. */
+    function serverModel(): FakeModel {
+        const model = createModel();
+
+        model.databases['Packaging'] = {
+            elementTemplates: [
+                { name: 'EmptyTemplate' },
+                {
+                    name: 'LineTemplate',
+                    analysisTemplates: [
+                        { id: '22222222-aaaa-bbbb-cccc-000000000001', name: 'DailyKPIs', analysisRule: 'PerformanceEquation', configString: 'x := 1;', variableMapping: '' },
+                        { id: '22222222-aaaa-bbbb-cccc-000000000002', name: 'Broken', analysisRule: 'PerformanceEquation', configString: '', variableMapping: '' }
+                    ]
+                }
+            ]
+        };
+        model.databases['Empty'] = {};
+
+        return model;
+    }
+
+    async function planOf(connection: AfConnection): Promise<ServerExtractionPlan> {
+        const plan = await planServerExtraction(connection, 'AFSERVER');
+
+        if (!plan) {
+            throw new Error('The plan was stopped.');
+        }
+
+        return plan;
+    }
+
+    it('extracts every database, reports progress, and names the database of skipped and failed items', async () => {
+        const connection = await connect(serverModel());
+        const store = new MemoryStore();
+        const plan = await planOf(connection);
+        const steps: string[] = [];
+
+        expect(plan).toEqual({
+            system: 'AFSERVER',
+            targets: [
+                { database: 'Plant', elementTemplates: ['FurnaceTemplate'] },
+                { database: 'Packaging', elementTemplates: ['LineTemplate'] }
+            ],
+            analysisTemplateCount: 5,
+            failedDatabases: []
+        });
+        expect(store.writes).toEqual([]);
+
+        const { report, stopped } = await extractServer(connection, store, plan, {
+            onProgress: ({ database, elementTemplate, index, total }) => steps.push(`${index}/${total} ${database}/${elementTemplate}`)
+        });
+
+        expect(stopped).toBe(false);
+        expect(steps).toEqual(['0/2 Plant/FurnaceTemplate', '1/2 Packaging/LineTemplate']);
+        expect(report.created).toEqual([DAILY, RATIO, PACKAGING]);
+        expect(report.skipped).toEqual([{ elementTemplate: 'Plant / FurnaceTemplate', name: 'MeltingPhases', rule: 'EventFrame' }]);
+        expect(report.failed).toEqual([{ elementTemplate: 'Packaging / LineTemplate', name: 'Broken', message: 'The AnalysisRule ConfigString is empty.' }]);
+        expect(Object.keys((await readManifest(store)).files).sort()).toEqual([PACKAGING, DAILY, RATIO].sort());
+    });
+
+    it('keeps local edits on a second run and reports files whose template or database is gone', async () => {
+        const model = serverModel();
+        const store = new MemoryStore();
+        const first = await connect(model);
+
+        await extractServer(first, store, await planOf(first));
+
+        const edited = (store.files.get(DAILY) ?? '').replace('* 0.01', '* 0.05');
+
+        store.files.set(DAILY, edited);
+        delete model.databases['Packaging'];
+
+        const second = await connect(model);
+        const { report } = await extractServer(second, store, await planOf(second));
+
+        expect(report.localChanges).toEqual([DAILY]);
+        expect(report.unchanged).toEqual([RATIO]);
+        expect(report.missingOnServer).toEqual([PACKAGING]);
+        expect(store.files.get(DAILY)).toBe(edited);
+        expect(store.files.has(PACKAGING)).toBe(true);
+    });
+
+    it('stops between element templates and records what was written', async () => {
+        const connection = await connect(serverModel());
+        const store = new MemoryStore();
+        let started = 0;
+        const { report, stopped } = await extractServer(connection, store, await planOf(connection), {
+            onProgress: () => {
+                started += 1;
+            },
+            shouldStop: () => started === 1
+        });
+
+        expect(stopped).toBe(true);
+        expect(report.created).toEqual([DAILY, RATIO]);
+        expect(report.missingOnServer).toEqual([]);
+        expect(Object.keys((await readManifest(store)).files)).toEqual([DAILY, RATIO]);
+        expect(await planServerExtraction(connection, 'AFSERVER', { shouldStop: () => true })).toBeUndefined();
+    });
+
+    it('continues past a database that cannot be read, and does not report its files as gone', async () => {
+        const store = new MemoryStore();
+        const connection = await connect(serverModel());
+
+        await extractServer(connection, store, await planOf(connection));
+
+        const listElementTemplates = connection.listElementTemplates.bind(connection);
+
+        connection.listElementTemplates = (database) => (database === 'Plant' ? Promise.reject(new Error('Access denied.')) : listElementTemplates(database));
+
+        const plan = await planOf(connection);
+        const { report } = await extractServer(connection, store, plan);
+
+        expect(plan.failedDatabases).toEqual([{ database: 'Plant', message: 'Access denied.' }]);
+        expect(report.unchanged).toEqual([PACKAGING]);
+        expect(report.missingOnServer).toEqual([]);
+        expect(report.failed).toContainEqual({ elementTemplate: 'Plant', name: '*', message: 'Access denied.' });
+    });
+
+    it('continues past a file that cannot be written and leaves it out of the manifest', async () => {
+        const store = new MemoryStore();
+        const connection = await connect(serverModel());
+        const write = store.write.bind(store);
+
+        store.write = (path, text) => (path === DAILY ? Promise.reject(new Error('The path is too long.')) : write(path, text));
+
+        const { report } = await extractServer(connection, store, await planOf(connection));
+
+        expect(report.created).toEqual([RATIO, PACKAGING]);
+        expect(report.failed).toContainEqual({ elementTemplate: 'Plant / FurnaceTemplate', name: 'DailyKPIs', message: `${DAILY}: The path is too long.` });
+        expect((await readManifest(store)).files[DAILY]).toBeUndefined();
+    });
+
+    it('refuses a folder that belongs to another PI System', async () => {
+        const store = new MemoryStore();
+        const connection = await connect(serverModel());
+
+        store.files.set(MANIFEST_PATH, serializeManifest(emptyManifest('AFTEST')));
+
+        await expect(extractServer(connection, store, await planOf(connection))).rejects.toThrow("extracted from PI System 'AFTEST'");
     });
 });

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { assertSameSystem, describeSyncDown, readManifest, syncDown, trackedTargets } from '../af/extraction';
+import { assertSameSystem, describeSyncDown, extractServer, mergeReports, planServerExtraction, readManifest, syncDown, trackedTargets } from '../af/extraction';
 import type { SyncDownReport } from '../af/extraction';
 import { describeFields, executePublish, planPublish, publishTargetFor, recordPublished, restoreServerVersions } from '../af/publish';
 import type { LocalAnalysisFile, PublishOutcome, PublishPlanItem, PublishTarget } from '../af/publish';
@@ -11,23 +11,6 @@ import type { ElementNode } from './afExplorerProvider';
 import { WorkspaceFileStore, errorMessage, pickExtractionRoot } from './afSession';
 import type { ActiveAf, AfSession } from './afSession';
 import { SERVER_SCHEME, isPiAnalysisDocument } from './convert';
-
-function mergeReports(reports: readonly SyncDownReport[]): SyncDownReport {
-    const merged: SyncDownReport = { created: [], updated: [], unchanged: [], localChanges: [], conflicts: [], missingOnServer: [], skipped: [], failed: [] };
-
-    for (const report of reports) {
-        merged.created.push(...report.created);
-        merged.updated.push(...report.updated);
-        merged.unchanged.push(...report.unchanged);
-        merged.localChanges.push(...report.localChanges);
-        merged.conflicts.push(...report.conflicts);
-        merged.missingOnServer.push(...report.missingOnServer);
-        merged.skipped.push(...report.skipped);
-        merged.failed.push(...report.failed);
-    }
-
-    return merged;
-}
 
 function plural(count: number, noun: string): string {
     return `${count} ${noun}${count === 1 ? '' : 's'}`;
@@ -107,6 +90,82 @@ async function extract(session: AfSession, output: vscode.OutputChannel, presele
     );
 
     showSyncReport(output, `Extracted from ${af.system} / ${af.database}`, report);
+}
+
+/** Extracts every analysis template of every element template in every database of the PI System. */
+async function extractAll(session: AfSession, output: vscode.OutputChannel): Promise<void> {
+    const store = await pickExtractionRoot();
+    const server = store ? await session.ensureServer() : undefined;
+
+    if (!store || !server) {
+        return;
+    }
+
+    try {
+        const { connection, system } = server;
+
+        // Checked before the server is searched, so a folder of another PI System is refused at once.
+        assertSameSystem(await readManifest(store), system);
+
+        const plan = await vscode.window.withProgress(
+            { location: vscode.ProgressLocation.Notification, title: `Finding analyses on ${system}`, cancellable: true },
+            (progress, token) =>
+                planServerExtraction(connection, system, {
+                    onDatabase: (database) => {
+                        progress.report({ message: database });
+                    },
+                    shouldStop: () => token.isCancellationRequested
+                })
+        );
+
+        if (!plan) {
+            return;
+        }
+
+        for (const { database, message } of plan.failedDatabases) {
+            output.appendLine(`[af] ${database}: cannot read the element templates. ${message}`);
+        }
+
+        const unreadable = plan.failedDatabases.length > 0 ? `${plural(plan.failedDatabases.length, 'database')} could not be read: ${plan.failedDatabases.map(({ database }) => database).join(', ')}.` : '';
+
+        if (plan.targets.length === 0) {
+            void (unreadable !== '' ? vscode.window.showWarningMessage : vscode.window.showInformationMessage)(`No analysis templates were found on ${system}. ${unreadable}`.trim());
+            return;
+        }
+
+        const choice = await vscode.window.showInformationMessage(
+            `Extract ${plural(plan.analysisTemplateCount, 'analysis template')} from ${plural(plan.targets.length, 'database')} on ${system}?`,
+            {
+                modal: true,
+                detail: [
+                    `Files are written to ${store.root.fsPath}, in a folder per database and element template. Files with local edits are kept. Analyses that are not expressions are skipped.`,
+                    unreadable
+                ]
+                    .filter((line) => line !== '')
+                    .join('\n\n')
+            },
+            'Extract All'
+        );
+
+        if (choice === undefined) {
+            return;
+        }
+
+        const { report, stopped } = await vscode.window.withProgress(
+            { location: vscode.ProgressLocation.Notification, title: `Extracting from ${system}`, cancellable: true },
+            (progress, token) =>
+                extractServer(connection, store, plan, {
+                    onProgress: ({ database, elementTemplate, index, total }) => {
+                        progress.report({ message: `${index + 1} of ${total}: ${database} / ${elementTemplate}`, increment: index === 0 ? 0 : 100 / total });
+                    },
+                    shouldStop: () => token.isCancellationRequested
+                })
+        );
+
+        showSyncReport(output, stopped ? `Extraction from ${system} cancelled before the end` : `Extracted all databases of ${system}`, report);
+    } finally {
+        server.release();
+    }
 }
 
 async function refresh(session: AfSession, output: vscode.OutputChannel): Promise<void> {
@@ -427,6 +486,10 @@ export function registerAfCommands(session: AfSession, output: vscode.OutputChan
         vscode.commands.registerCommand(
             'piAnalysis.af.extract',
             guarded(() => extract(session, output))
+        ),
+        vscode.commands.registerCommand(
+            'piAnalysis.af.extractAll',
+            guarded(() => extractAll(session, output))
         ),
         vscode.commands.registerCommand('piAnalysis.af.extractTemplate', (node?: ElementNode) =>
             guarded(async () => {

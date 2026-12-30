@@ -31,7 +31,8 @@ The **PI AF** icon in the activity bar opens two views.
 
 Buttons in the **Elements** title bar: Reload Elements and Attributes,
 Extract Analysis Templates, Publish Changed Files. Its `...` menu has Refresh
-from Server, Connect and Disconnect.
+from Server, Extract All Analysis Templates from Server, Connect and
+Disconnect.
 
 ### Group by Category or Template
 
@@ -100,6 +101,7 @@ All are in the Command Palette under the category **PI AF**.
 | Reload Elements and Attributes | `piAnalysis.af.refreshExplorer` | Reads both views again, and the cached attributes used by completion, hover and warnings. |
 | Group Attributes By... | `piAnalysis.af.groupAttributes` | Groups the **Attributes** view by category, element template, both or neither, like *Group by* in PI System Explorer. |
 | Extract Analysis Templates... | `piAnalysis.af.extract` | Lists the element templates that have analysis templates, and writes the analyses of the selected ones as `.piafexp` files. |
+| Extract All Analysis Templates from Server... | `piAnalysis.af.extractAll` | Writes the analyses of every element template in every database of the PI System. See [Extract a whole server](#extract-a-whole-server). |
 | Refresh from Server | `piAnalysis.af.refresh` | Updates every extracted file from the server without losing local edits. |
 | Compare with Server | `piAnalysis.af.compare` | Opens a diff of the server version (read-only, left) and the active file. Also in the editor context menu. |
 | Publish Current File... | `piAnalysis.af.publishFile` | Publishes the active file. Also in the editor context menu. |
@@ -180,6 +182,26 @@ have not trusted (Restricted Mode), every PI AF command is disabled.
    - A folder extracted from one PI System is never published to another.
 
    ![The dialog that confirms a publish, with a dry run option](images/publish.png)
+
+## Extract a whole server
+
+**PI AF: Extract All Analysis Templates from Server...** covers every database
+your account can read, not only the connected one. It uses the current
+connection. Without one it asks for the PI System when there are several, and
+never for a database. To use another PI System, disconnect first.
+
+1. It counts the analysis templates in every database, then asks before it
+   writes anything. The count includes analyses that are not expressions,
+   which are skipped as usual.
+2. It writes one folder per database, with the rules of **Refresh from
+   Server**: a file with local edits or a conflict is never overwritten, so
+   the command can be run again at any time.
+3. A database, element template or file that fails is listed in the report,
+   and the rest continues.
+
+**Cancel** stops after the element template being read. The files written so
+far are kept and recorded; run the command again to get the rest. Afterwards
+**Refresh from Server** updates all extracted databases.
 
 ## AF data in the editor
 

@@ -94,6 +94,13 @@ element template. Each step lists what to expect. If a step fails, the
 - [ ] Analyses that are not expressions (event frame, rollup, SQC) are listed
       as skipped in the output channel.
 
+- [ ] In an empty folder, **PI AF: Extract All Analysis Templates from
+      Server...** asks for confirmation with a count, then creates a folder for
+      each database that has expression analyses. Run it once while connected
+      and once after **Disconnect**: it never asks for a database.
+- [ ] Run it again and press **Cancel**. The message says it was cancelled, and
+      running it once more reports the files as unchanged.
+
 **AF data in the editor**
 
 - [ ] In an extracted file, typing `'` inside an expression lists the

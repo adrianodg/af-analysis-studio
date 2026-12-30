@@ -4,12 +4,21 @@ import * as vscode from 'vscode';
 import { BridgeAfConnection } from '../af/afConnection';
 import type { AfConnection } from '../af/afConnection';
 import type { FileStore } from '../af/extraction';
+import type { ConnectResult } from '../af/protocol';
 
 export interface ActiveAf {
     readonly connection: AfConnection;
     readonly system: string;
     readonly database: string;
     readonly user: string;
+}
+
+/** A connection to a PI System with no database selected. */
+export interface ServerConnection {
+    readonly connection: AfConnection;
+    readonly system: string;
+    /** Call when done. Ends the helper unless it belongs to the session. */
+    release(): void;
 }
 
 const CONNECTED_CONTEXT = 'piAnalysis.af.connected';
@@ -42,7 +51,43 @@ export class AfSession implements vscode.Disposable {
         return this.active ?? this.connect();
     }
 
+    /** The PI System of the current connection, or one the user picks. Never asks for a database. */
+    public async ensureServer(): Promise<ServerConnection | undefined> {
+        if (this.active) {
+            return { connection: this.active.connection, system: this.active.system, release: () => undefined };
+        }
+
+        return this.open((connection, { system }) =>
+            Promise.resolve({
+                connection,
+                system,
+                release: () => {
+                    connection.dispose();
+                }
+            })
+        );
+    }
+
     public async connect(): Promise<ActiveAf | undefined> {
+        return this.open(async (connection, connected) => {
+            const database = vscode.workspace.getConfiguration('piAnalysis.af').get<string>('database', '').trim() || (await this.pickDatabase(connection));
+
+            if (database === undefined) {
+                return undefined;
+            }
+
+            this.disconnect();
+            this.active = { connection, system: connected.system, database, user: connected.user };
+            this.output.appendLine(`[af] Connected to ${connected.system} / ${database}${connected.user ? ` as ${connected.user}` : ''}.`);
+            void vscode.commands.executeCommand('setContext', CONNECTED_CONTEXT, true);
+            this.changed.fire();
+
+            return this.active;
+        });
+    }
+
+    /** Starts a helper and connects it to a PI System. The helper is ended when `use` returns nothing or anything fails. */
+    private async open<T>(use: (connection: AfConnection, connected: ConnectResult) => Promise<T | undefined>): Promise<T | undefined> {
         const helper = this.helperCommand();
 
         if (!helper) {
@@ -57,8 +102,7 @@ export class AfSession implements vscode.Disposable {
         });
 
         try {
-            const configuration = vscode.workspace.getConfiguration('piAnalysis.af');
-            const system = configuration.get<string>('system', '').trim() || (await this.pickSystem(connection));
+            const system = vscode.workspace.getConfiguration('piAnalysis.af').get<string>('system', '').trim() || (await this.pickSystem(connection));
 
             if (system === undefined) {
                 connection.dispose();
@@ -69,20 +113,13 @@ export class AfSession implements vscode.Disposable {
                 { location: vscode.ProgressLocation.Notification, title: `Connecting to PI System ${system === '' ? '(default)' : system}…` },
                 () => connection.connect(system === '' ? undefined : system)
             );
-            const database = configuration.get<string>('database', '').trim() || (await this.pickDatabase(connection));
+            const result = await use(connection, connected);
 
-            if (database === undefined) {
+            if (result === undefined) {
                 connection.dispose();
-                return undefined;
             }
 
-            this.disconnect();
-            this.active = { connection, system: connected.system, database, user: connected.user };
-            this.output.appendLine(`[af] Connected to ${connected.system} / ${database}${connected.user ? ` as ${connected.user}` : ''}.`);
-            void vscode.commands.executeCommand('setContext', CONNECTED_CONTEXT, true);
-            this.changed.fire();
-
-            return this.active;
+            return result;
         } catch (error: unknown) {
             connection.dispose();
             this.output.appendLine(`[af] Connection failed: ${errorMessage(error)}`);

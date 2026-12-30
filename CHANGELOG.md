@@ -6,6 +6,12 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **PI AF: Extract All Analysis Templates from Server...** writes the
+  analyses of every element template in every database of a PI System. It
+  shows the count before it starts, can be cancelled, and keeps local edits.
+
 ### Changed
 
 - New extension icon: the letters AF as a folded ribbon, crossed by a trend

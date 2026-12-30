@@ -122,13 +122,9 @@ export function serializeManifest(manifest: SyncManifest): string {
     return `${JSON.stringify({ version: 1, system: manifest.system, files }, undefined, 2)}\n`;
 }
 
-const same = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
-
-/** The manifest path of an analysis template, if it was extracted before. */
-export function findEntryPath(manifest: SyncManifest, database: string, elementTemplate: string, analysisTemplate: string): string | undefined {
-    return Object.entries(manifest.files).find(
-        ([, entry]) => same(entry.database, database) && same(entry.elementTemplate, elementTemplate) && same(entry.analysisTemplate, analysisTemplate)
-    )?.[0];
+/** Identifies an analysis template of a PI System. AF names ignore case. */
+export function entryKey(database: string, elementTemplate: string, analysisTemplate: string): string {
+    return JSON.stringify([database, elementTemplate, analysisTemplate].map((name) => name.toLowerCase()));
 }
 
 /**

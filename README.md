@@ -47,8 +47,9 @@ diffs and a real editor for them.
 - Browse elements, element templates and attributes, grouped by category or
   template like PI System Explorer.
 - Insert a relative or absolute attribute path at the cursor.
-- Extract analysis templates as `.piafexp` files, refresh them from the
-  server without losing local edits, compare with the server, and publish
+- Extract analysis templates as `.piafexp` files, for selected element
+  templates or for every database of a server, refresh them from the server
+  without losing local edits, compare with the server, and publish
   changes back, with a dry run, a read-back check and a restore option.
 - Attribute completion, hover details and warnings for attribute paths the
   element template does not have.

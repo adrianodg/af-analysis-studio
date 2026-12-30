@@ -188,6 +188,13 @@
         "enablement": "isWorkspaceTrusted"
       },
       {
+        "command": "piAnalysis.af.extractAll",
+        "title": "Extract All Analysis Templates from Server…",
+        "category": "PI AF",
+        "icon": "$(cloud-download)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
         "command": "piAnalysis.af.refresh",
         "title": "Refresh from Server",
         "category": "PI AF",
@@ -305,6 +312,11 @@
           "command": "piAnalysis.af.refresh",
           "when": "view == piAnalysis.afElements && piAnalysis.af.connected",
           "group": "1_sync@1"
+        },
+        {
+          "command": "piAnalysis.af.extractAll",
+          "when": "view == piAnalysis.afElements",
+          "group": "1_sync@2"
         },
         {
           "command": "piAnalysis.af.connect",
