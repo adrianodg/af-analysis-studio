@@ -6,6 +6,11 @@ All notable changes to AF Analysis Studio are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- New extension icon: the letters AF as a folded ribbon, crossed by a trend
+  line. The **PI AF** icon in the activity bar matches it.
+
 ### Fixed
 
 - Publish no longer reports a failure without checking when the PI AF helper
