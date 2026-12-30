@@ -13,7 +13,7 @@ and attributes, extract analysis templates, and publish your edits back.
 It is for engineers who maintain PI AF analyses and want version control,
 diffs and a real editor for them.
 
-<!-- Screenshot: diagnostics and hover on the CombustionDashboard example (docs/images/editor.png). Use only the example names. -->
+![Warnings in the Problems panel and hover help on an output mapping](docs/images/editor.png)
 
 ## Features
 
@@ -38,9 +38,11 @@ diffs and a real editor for them.
   Dependencies**, **Show Downstream Dependencies** and **Show Circular
   Dependencies**.
 
+  ![Downstream dependencies of an output, across three analyses](docs/images/dependencies.png)
+
 **PI AF connection (Windows)**
 
-<!-- Screenshot: the PI AF view with Elements and Attributes (docs/images/af-explorer.png). Use a test database with example names. -->
+![The PI AF view with the Elements and Attributes of an example furnace](docs/images/af-explorer.png)
 
 - Browse elements, element templates and attributes, grouped by category or
   template like PI System Explorer.
